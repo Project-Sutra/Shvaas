@@ -1355,3 +1355,298 @@ input[type="range"].sutra-slider::-moz-range-thumb {
     padding: 1.35rem;
   }
 }
+
+
+/* ==========================================================================
+   Page 3: Brand Manual, Parable-to-Logo Translation & Click-to-Copy Swatches
+   ========================================================================== */
+
+.translation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+  margin-top: 2rem;
+}
+
+.trans-card {
+  background-color: var(--ivory);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.trans-card--focal {
+  border-color: var(--agni);
+  background-color: var(--parchment);
+}
+
+.trans-arrow {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--agni);
+}
+
+.trans-card p {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+/* Logo Side-by-Side Comparison & Anatomy (D2) */
+.logo-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+  margin: 2rem 0 2.5rem;
+}
+
+.logo-plate {
+  background-color: var(--parchment);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.logo-plate--interim {
+  background-color: var(--ivory);
+  border-color: var(--assay);
+}
+
+.logo-stage {
+  height: 220px;
+  background-color: var(--ivory);
+  border: 1px solid var(--rule-light);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.logo-plate--interim .logo-stage {
+  background-color: var(--parchment);
+}
+
+.logo-stage svg {
+  width: 150px;
+  height: 150px;
+}
+
+.logo-stage img {
+  max-height: 170px;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.status-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  color: var(--rudraksha);
+  background-color: var(--ivory);
+}
+
+.status-badge--interim {
+  border-color: var(--agni);
+  color: var(--agni);
+}
+
+.anatomy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.anatomy-item {
+  background-color: var(--parchment);
+  border: 1px solid var(--rule-light);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.5rem;
+}
+
+.anatomy-item h4 {
+  font-size: 1.3rem;
+  margin-bottom: 0.35rem;
+}
+
+.anatomy-item p {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+/* Product-to-Sutra Alignment (D3) */
+.alignment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.35rem;
+  margin-top: 2rem;
+}
+
+.align-card {
+  background-color: var(--ivory);
+  border: 1px solid var(--rule-light);
+  border-radius: var(--radius-md);
+  padding: 1.6rem;
+}
+
+.align-card p {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  margin-top: 0.45rem;
+}
+
+/* Click-to-Copy Color Swatches (D4) */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+  margin: 2rem 0 2.75rem;
+}
+
+.swatch-card {
+  background-color: var(--ivory);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+  text-align: left;
+  padding: 0;
+  font-family: inherit;
+}
+
+.swatch-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--masi);
+}
+
+.swatch-chip {
+  height: 92px;
+  width: 100%;
+  border-bottom: 1px solid var(--rule-light);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0.6rem 0.75rem;
+}
+
+.swatch-copy-hint {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(250, 248, 243, 0.9);
+  color: var(--masi);
+  border: 1px solid var(--rule-light);
+}
+
+.swatch-body {
+  padding: 1rem 1.15rem;
+}
+
+.swatch-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.swatch-name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--masi);
+}
+
+.swatch-hex {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--rudraksha);
+  letter-spacing: 0.04em;
+}
+
+.swatch-role {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+/* Voice & Restraint Principles (D4) */
+.restraint-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.restraint-box {
+  background-color: var(--ivory);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  padding: 1.65rem;
+}
+
+.restraint-box--never {
+  background-color: var(--parchment);
+}
+
+.restraint-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.restraint-list li {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.restraint-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.52rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--assay);
+}
+
+.restraint-box--never .restraint-list li::before {
+  background-color: var(--agni);
+}
+
+.restraint-list strong {
+  color: var(--masi);
+}
+
+@media (max-width: 960px) {
+  .translation-grid,
+  .logo-compare-grid,
+  .anatomy-grid,
+  .alignment-grid,
+  .swatch-grid,
+  .restraint-grid {
+    grid-template-columns: 1fr;
+  }
+}
