@@ -647,31 +647,30 @@ h3 {
 
 
 /* ==========================================================================
-   Page 2: Product Ecosystem, 3D Hardware Studio, Companion & Breath Ledger
+   Page 2: Full-Width 3D Hardware Studio, Custom Sliders & Breath Ledger
    ========================================================================== */
 
-.studio-shell {
-  background-color: var(--parchment);
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  margin-top: 2rem;
+.studio-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
-.studio-tabs {
+.studio-device-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  padding: 1rem 1.25rem;
-  background-color: var(--ivory);
-  border-bottom: 1px solid var(--rule-light);
+  margin-bottom: 1rem;
 }
 
 .studio-tab {
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 500;
-  padding: 0.55rem 1.05rem;
+  padding: 0.6rem 1.15rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--rule-strong);
   background-color: var(--ivory);
@@ -681,7 +680,7 @@ h3 {
 }
 
 .studio-tab:hover {
-  background-color: var(--parchment);
+  border-color: var(--masi);
 }
 
 .studio-tab.active {
@@ -696,106 +695,144 @@ h3 {
   color: var(--ivory);
 }
 
-.studio-stage {
-  display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  min-height: 460px;
+.cam-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
-.viewport-wrap {
+.cam-btn {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule-strong);
+  background-color: var(--ivory);
+  color: var(--rudraksha);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cam-btn:hover {
+  border-color: var(--masi);
+  color: var(--masi);
+}
+
+.cam-btn.active {
+  background-color: var(--masi);
+  color: var(--ivory);
+  border-color: var(--masi);
+}
+
+.studio-frame {
+  background-color: var(--ivory);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(28, 30, 33, 0.05);
+}
+
+.viewport-stage {
   position: relative;
+  width: 100%;
+  height: 500px;
   background-color: var(--parchment);
-  border-right: 1px solid var(--rule-light);
-  min-height: 440px;
+  cursor: grab;
+  overflow: hidden;
+}
+
+.viewport-stage:active {
+  cursor: grabbing;
 }
 
 #shvaas-3d-canvas {
   width: 100%;
   height: 100%;
-  min-height: 440px;
-  cursor: grab;
   display: block;
 }
 
-#shvaas-3d-canvas:active {
-  cursor: grabbing;
+.viewport-toast {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  background-color: var(--masi);
+  color: var(--ivory);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.45rem 1.05rem;
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
-.viewport-hint {
+.viewport-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.viewport-toast-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--agni);
+}
+
+.viewport-badge {
   position: absolute;
-  bottom: 0.85rem;
-  left: 1rem;
+  bottom: 1rem;
+  left: 1.25rem;
   font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--rudraksha);
-  background-color: rgba(250, 248, 243, 0.88);
-  padding: 0.3rem 0.65rem;
+  background-color: rgba(250, 248, 243, 0.90);
+  padding: 0.35rem 0.75rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--rule-light);
   pointer-events: none;
 }
 
-.viewport-toast {
-  position: absolute;
-  top: 0.9rem;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: var(--masi);
-  color: var(--ivory);
-  font-size: 0.76rem;
-  padding: 0.4rem 0.9rem;
-  border-radius: 999px;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-.viewport-toast.show {
-  opacity: 1;
-}
-
-.studio-info {
-  padding: 1.75rem;
-  background-color: var(--ivory);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.25rem;
-}
-
-.spec-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--rule-light);
-}
-
-.spec-list li {
-  font-size: 0.88rem;
-  color: var(--ink-muted);
-}
-
-.spec-list strong {
-  color: var(--masi);
-}
-
-.studio-controls-bar {
+.studio-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  padding-top: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--ivory);
   border-top: 1px solid var(--rule-light);
 }
 
-.mini-btn {
-  font-size: 0.78rem;
+.mode-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.toolbar-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rudraksha);
+  margin-right: 0.35rem;
+}
+
+.mode-btn {
+  font-size: 0.8rem;
   font-weight: 500;
-  padding: 0.42rem 0.8rem;
+  padding: 0.48rem 0.85rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--rule-strong);
   background-color: var(--parchment);
@@ -804,39 +841,134 @@ h3 {
   transition: all 0.2s ease;
 }
 
-.mini-btn:hover {
+.mode-btn:hover {
   border-color: var(--masi);
 }
 
-.mini-btn.active,
-.mini-btn--agni {
-  background-color: var(--agni);
+.mode-btn.active {
+  background-color: var(--masi);
   color: var(--ivory);
-  border-color: var(--agni);
+  border-color: var(--masi);
 }
 
-/* Form Factor Summary Cards */
+.action-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-snap {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  background-color: var(--agni);
+  color: var(--ivory);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn-snap:hover {
+  opacity: 0.9;
+}
+
+.btn-led {
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.48rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule-strong);
+  background-color: var(--parchment);
+  color: var(--masi);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.btn-led.active {
+  border-color: var(--agni);
+  color: var(--agni);
+}
+
+.led-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--agni);
+  opacity: 0.28;
+  transition: opacity 0.2s ease;
+}
+
+.btn-led.active .led-indicator {
+  opacity: 1;
+}
+
+.studio-caption-bar {
+  padding: 1.25rem 1.5rem;
+  background-color: var(--parchment);
+  border-top: 1px solid var(--rule-light);
+  display: grid;
+  grid-template-columns: 1.1fr 1.4fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.studio-caption-bar h3 {
+  margin-bottom: 0.25rem;
+  font-size: 1.5rem;
+}
+
+.studio-spec-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.spec-pill {
+  font-size: 0.78rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--ivory);
+  border: 1px solid var(--rule-light);
+  color: var(--rudraksha);
+}
+
+.spec-pill strong {
+  color: var(--masi);
+}
+
+/* 4-Card Form Factor Strip */
 .ff-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  margin-top: 1.75rem;
+  gap: 1.1rem;
+  margin-top: 2rem;
 }
 
 .ff-card {
   background-color: var(--ivory);
   border: 1px solid var(--rule-light);
   border-radius: var(--radius-md);
-  padding: 1.25rem;
+  padding: 1.35rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.ff-card--accent {
-  border-color: var(--assay);
-  background-color: var(--parchment);
+.ff-card:hover {
+  border-color: var(--rudraksha);
+  transform: translateY(-2px);
+}
+
+.ff-card.active {
+  border-color: var(--agni);
+  box-shadow: 0 0 0 1px var(--agni);
 }
 
 .ff-card h4 {
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   margin-bottom: 0.35rem;
 }
 
@@ -845,11 +977,14 @@ h3 {
   color: var(--ink-muted);
 }
 
-/* Invoked Companion & Non-TTS Coach Placeholder (C3) */
+/* ==========================================================================
+   Invoked Companion & Non-TTS Coach Placeholder (C3)
+   ========================================================================== */
+
 .companion-grid {
   display: grid;
   grid-template-columns: 1fr 1.25fr;
-  gap: 2rem;
+  gap: 2.25rem;
   margin-top: 2rem;
   align-items: start;
 }
@@ -858,7 +993,7 @@ h3 {
   background-color: var(--parchment);
   border: 1px solid var(--rule-strong);
   border-radius: var(--radius-lg);
-  padding: 1.75rem;
+  padding: 1.85rem;
 }
 
 .lang-tabs {
@@ -871,12 +1006,13 @@ h3 {
 .lang-tab {
   font-size: 0.82rem;
   font-weight: 500;
-  padding: 0.45rem 0.85rem;
+  padding: 0.45rem 0.9rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--rule-strong);
   background-color: var(--ivory);
   color: var(--masi);
   cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .lang-tab.active {
@@ -890,7 +1026,7 @@ h3 {
   border: 1px solid var(--rule-light);
   border-left: 3px solid var(--agni);
   border-radius: var(--radius-sm);
-  padding: 1.25rem;
+  padding: 1.35rem;
 }
 
 .coach-meta {
@@ -899,18 +1035,19 @@ h3 {
   justify-content: space-between;
   gap: 0.5rem;
   font-size: 0.74rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--rudraksha);
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.7rem;
 }
 
 .coach-text {
   font-family: var(--font-serif);
-  font-size: 1.22rem;
+  font-size: 1.25rem;
   color: var(--masi);
   line-height: 1.5;
-  margin-bottom: 0.85rem;
+  margin-bottom: 1rem;
 }
 
 .coach-steps {
@@ -921,7 +1058,7 @@ h3 {
 
 .coach-pill {
   font-size: 0.76rem;
-  padding: 0.3rem 0.65rem;
+  padding: 0.32rem 0.7rem;
   border-radius: 999px;
   background-color: var(--parchment);
   border: 1px solid var(--rule-light);
@@ -935,48 +1072,95 @@ h3 {
   font-style: italic;
 }
 
-/* Interactive Breath Ledger (C4) */
+/* ==========================================================================
+   Custom Sutra Labs Sliders, Tactile Toggle & Rich Breath Ledger (C4)
+   ========================================================================== */
+
 .ledger-shell {
   background-color: var(--ivory);
   border: 1px solid var(--rule-strong);
   border-radius: var(--radius-lg);
-  padding: 2rem;
+  padding: 2.25rem;
   margin-top: 2rem;
 }
 
 .ledger-grid {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 2.25rem;
-  align-items: center;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 2.5rem;
+  align-items: start;
 }
 
 .slider-group {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
 .slider-label {
   display: flex;
   justify-content: space-between;
-  font-size: 0.86rem;
+  align-items: baseline;
+  font-size: 0.88rem;
   font-weight: 500;
-  margin-bottom: 0.45rem;
+  color: var(--masi);
+  margin-bottom: 0.6rem;
 }
 
-.slider-label span:last-child {
-  color: var(--rudraksha);
+.slider-value {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
   font-weight: 600;
+  color: var(--rudraksha);
+  background-color: var(--parchment);
+  padding: 0.18rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule-light);
 }
 
+/* Custom Cross-Browser Sutra Range Slider */
 input[type="range"].sutra-slider {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
-  accent-color: var(--masi);
+  height: 8px;
+  border-radius: 999px;
+  background: var(--parchment);
+  border: 1px solid var(--rule-light);
+  outline: none;
   cursor: pointer;
 }
 
-.remediation-box {
-  margin-top: 1.5rem;
-  padding: 1.15rem 1.25rem;
+input[type="range"].sutra-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ivory);
+  border: 2.5px solid var(--masi);
+  box-shadow: 0 2px 6px rgba(28, 30, 33, 0.18);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+input[type="range"].sutra-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  border-color: var(--agni);
+}
+
+input[type="range"].sutra-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ivory);
+  border: 2.5px solid var(--masi);
+  box-shadow: 0 2px 6px rgba(28, 30, 33, 0.18);
+  cursor: pointer;
+}
+
+/* Tactile Pill Switch for Su-Shvaas Auto-Remediation */
+.remediation-card {
+  margin-top: 1.75rem;
+  padding: 1.25rem 1.35rem;
   border-radius: var(--radius-md);
   background-color: var(--parchment);
   border: 1px solid var(--assay);
@@ -986,24 +1170,51 @@ input[type="range"].sutra-slider {
   gap: 1rem;
 }
 
-.toggle-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  cursor: pointer;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--masi);
+.pill-switch {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 28px;
   flex-shrink: 0;
 }
 
-.toggle-switch input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--agni);
-  cursor: pointer;
+.pill-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
 }
 
+.pill-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: rgba(92, 61, 46, 0.28);
+  border-radius: 999px;
+  transition: background-color 0.25s ease;
+}
+
+.pill-slider::before {
+  content: "";
+  position: absolute;
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--ivory);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(28, 30, 33, 0.25);
+  transition: transform 0.25s ease;
+}
+
+.pill-switch input:checked + .pill-slider {
+  background-color: var(--agni);
+}
+
+.pill-switch input:checked + .pill-slider::before {
+  transform: translateX(24px);
+}
+
+/* Rich Ledger Output Grid */
 .ledger-metrics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1014,15 +1225,16 @@ input[type="range"].sutra-slider {
   background-color: var(--parchment);
   border: 1px solid var(--rule-light);
   border-radius: var(--radius-md);
-  padding: 1.25rem;
+  padding: 1.2rem;
 }
 
-.metric-card--reserve {
+.metric-card--gold {
   border-color: var(--assay);
 }
 
 .metric-label {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--rudraksha);
@@ -1031,10 +1243,10 @@ input[type="range"].sutra-slider {
 
 .metric-val {
   font-family: var(--font-serif);
-  font-size: 2.25rem;
+  font-size: 2.35rem;
   color: var(--masi);
   margin: 0.35rem 0 0.25rem;
-  line-height: 1.1;
+  line-height: 1.05;
 }
 
 .metric-val--agni {
@@ -1046,8 +1258,9 @@ input[type="range"].sutra-slider {
 }
 
 .metric-sub {
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   color: var(--ink-muted);
+  line-height: 1.4;
 }
 
 .ledger-bar-wrap {
@@ -1055,13 +1268,13 @@ input[type="range"].sutra-slider {
   background-color: var(--parchment);
   border: 1px solid var(--rule-light);
   border-radius: var(--radius-md);
-  padding: 1.15rem 1.25rem;
+  padding: 1.2rem 1.35rem;
 }
 
 .ledger-bar-track {
   height: 10px;
   border-radius: 999px;
-  background-color: rgba(92, 61, 46, 0.14);
+  background-color: rgba(92, 61, 46, 0.16);
   overflow: hidden;
   margin: 0.65rem 0;
 }
@@ -1072,16 +1285,52 @@ input[type="range"].sutra-slider {
   transition: width 0.3s ease, background-color 0.3s ease;
 }
 
+.health-banner {
+  grid-column: 1 / -1;
+  background-color: var(--masi);
+  color: var(--ivory);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.health-banner-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--assay);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.health-banner p {
+  font-size: 0.84rem;
+  color: rgba(250, 248, 243, 0.82);
+  max-width: 58ch;
+}
+
+.health-pill {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(250, 248, 243, 0.25);
+  color: var(--ivory);
+  white-space: nowrap;
+}
+
 @media (max-width: 960px) {
-  .studio-stage,
+  .studio-caption-bar,
   .companion-grid,
   .ledger-grid {
     grid-template-columns: 1fr;
-  }
-
-  .viewport-wrap {
-    border-right: none;
-    border-bottom: 1px solid var(--rule-light);
   }
 
   .ff-grid {
@@ -1093,8 +1342,16 @@ input[type="range"].sutra-slider {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
+  .viewport-stage {
+    height: 380px;
+  }
+
   .ff-grid {
     grid-template-columns: 1fr;
+  }
+
+  .ledger-shell {
+    padding: 1.35rem;
   }
 }

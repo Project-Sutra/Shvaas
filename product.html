@@ -11,15 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Three.js Import Map (Reused from Legacy Monolith 3D Engine) -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://esm.sh/three@0.160.0",
-        "three/addons/": "https://esm.sh/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
+  <!-- Classic UMD Three.js + OrbitControls (Works reliably on local file:// and GitHub Pages) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -67,79 +61,100 @@
     </section>
 
     <!-- =====================================================================
-         SECTION 1: INTERACTIVE 3D HARDWARE STUDIO (C1 & C2)
+         SECTION 1: FULL-WIDTH INTERACTIVE 3D HARDWARE STUDIO (C1 & C2)
          ===================================================================== -->
     <section id="hardware-3d" class="section section--parchment">
       <div class="container">
-        <span class="eyebrow">C1 &amp; C2 &bull; Interactive 3D Hardware</span>
-        <h2>Four Instruments. One Calm Language.</h2>
-        <p class="lead">
-          Switch between the three sensing form factors and <strong>Su-Shvaas</strong> below. Drag to orbit, scroll to zoom, and click directly on the Monolith&rsquo;s rotary dial, toggle switch, or Snapshot button.
-        </p>
-
-        <div class="studio-shell">
-          <div class="studio-tabs" role="tablist" aria-label="3D Hardware Models">
-            <button class="studio-tab active" data-device="monolith" role="tab" aria-selected="true">01. Shvaas Monolith</button>
-            <button class="studio-tab" data-device="pebble" role="tab" aria-selected="false">02. Shvaas Pebble</button>
-            <button class="studio-tab" data-device="clock" role="tab" aria-selected="false">03. Shvaas Clock</button>
-            <button class="studio-tab studio-tab--remedial" data-device="sushvaas" role="tab" aria-selected="false">04. Su-Shvaas Purifier (Remedial)</button>
+        <div class="studio-header-row">
+          <div>
+            <span class="eyebrow eyebrow--agni">C1 &amp; C2 &bull; Interactive 3D Hardware Studio</span>
+            <h2>Four Instruments. One Calm Language.</h2>
+            <p class="muted" style="max-width: 62ch; font-size: 0.96rem;">
+              Orbit, zoom, or click directly on the Monolith&rsquo;s <strong>rotary dial</strong>, <strong>vertical toggle switch</strong>, or <strong>Agni Snapshot button</strong>. Switch tabs to inspect <strong>Pebble</strong>, <strong>Clock</strong>, and <strong>Su-Shvaas</strong>.
+            </p>
           </div>
 
-          <div class="studio-stage">
-            <div class="viewport-wrap">
-              <div id="studio-toast" class="viewport-toast">Audit Logged</div>
-              <div id="shvaas-3d-canvas"></div>
-              <span class="viewport-hint">Drag to Orbit &bull; Scroll to Zoom</span>
+          <div class="cam-presets" aria-label="Camera Presets">
+            <button data-cam="hero" class="cam-btn active" type="button">Hero</button>
+            <button data-cam="front" class="cam-btn" type="button">Front</button>
+            <button data-cam="controls" class="cam-btn" type="button">Controls</button>
+            <button data-cam="back" class="cam-btn" type="button">Back</button>
+          </div>
+        </div>
+
+        <div class="studio-device-tabs" role="tablist" aria-label="3D Hardware Models">
+          <button class="studio-tab active" data-device="monolith" role="tab" aria-selected="true">01. Shvaas Monolith</button>
+          <button class="studio-tab" data-device="pebble" role="tab" aria-selected="false">02. Shvaas Pebble</button>
+          <button class="studio-tab" data-device="clock" role="tab" aria-selected="false">03. Shvaas Clock</button>
+          <button class="studio-tab studio-tab--remedial" data-device="sushvaas" role="tab" aria-selected="false">04. Su-Shvaas Purifier (Remedial)</button>
+        </div>
+
+        <div class="studio-frame">
+          <div class="viewport-stage">
+            <div id="studio-toast" class="viewport-toast">
+              <span class="viewport-toast-dot"></span>
+              <span id="studio-toast-text">Audit Logged</span>
+            </div>
+            <div id="shvaas-3d-canvas"></div>
+            <span id="viewport-badge" class="viewport-badge">Drag to Orbit &bull; Scroll to Zoom &bull; Click Controls</span>
+          </div>
+
+          <!-- Monolith Interactive Controls Bar -->
+          <div id="mono-toolbar" class="studio-toolbar">
+            <div class="mode-group">
+              <span class="toolbar-label">Mode:</span>
+              <button data-mode="0" class="mode-btn active" type="button">1. RAG &amp; Street</button>
+              <button data-mode="1" class="mode-btn" type="button">2. Flight Cabin</button>
+              <button data-mode="2" class="mode-btn" type="button">3. Hotel Audit</button>
+              <button data-mode="3" class="mode-btn" type="button">4. Sewer / Gas</button>
             </div>
 
-            <div class="studio-info">
-              <div>
-                <span id="dev-eyebrow" class="eyebrow eyebrow--agni">Pocket Audit Companion</span>
-                <h3 id="dev-title">Shvaas Monolith</h3>
-                <p id="dev-desc" class="muted" style="font-size: 0.94rem;">
-                  Built for flights, hotel rooms, offices, and civic audits—featuring a machined rotary dial, recessed mode toggle, and one-tap Snapshot trigger with 16MB offline flash.
-                </p>
+            <div class="action-group">
+              <button id="btn-3d-snapshot" class="btn-snap" type="button">&bull; Snapshot</button>
+              <button id="btn-3d-allergy" class="btn-led" type="button">
+                <span class="led-indicator"></span>
+                Allergy LED
+              </button>
+            </div>
+          </div>
 
-                <ul id="dev-specs" class="spec-list">
-                  <li><strong>Sensors:</strong> SEN55 + SCD40 True NDIR CO&#8322; + BME688 e-Nose + BMP390 Barometer.</li>
-                  <li><strong>Finish:</strong> Warm Parchment Ivory matte shell with dotted-matrix intake grille.</li>
-                  <li><strong>Interaction:</strong> Click the 3D dial, toggle, or Snapshot button directly.</li>
-                </ul>
-              </div>
-
-              <!-- Context-aware controls for active 3D device -->
-              <div id="dev-controls" class="studio-controls-bar">
-                <button class="mini-btn active" data-mono-mode="0">1. RAG &amp; Street</button>
-                <button class="mini-btn" data-mono-mode="1">2. Flight Cabin</button>
-                <button class="mini-btn" data-mono-mode="2">3. Hotel Audit</button>
-                <button class="mini-btn" data-mono-mode="3">4. Gas / E-Nose</button>
-                <button id="btn-mono-snap" class="mini-btn mini-btn--agni" type="button">&bull; Snapshot</button>
-              </div>
+          <!-- Active Device Caption & Spec Strip -->
+          <div class="studio-caption-bar">
+            <div>
+              <h3 id="cap-title">Shvaas Monolith</h3>
+              <p id="cap-desc" class="muted" style="font-size: 0.9rem;">
+                Pocket audit companion for flights, hotel rooms, and civic sweeps—with tactile rotary dial, mode toggle, and 16MB offline flash.
+              </p>
+            </div>
+            <div id="cap-pills" class="studio-spec-pills">
+              <span class="spec-pill"><strong>Sensors:</strong> SEN55 + SCD40 CO&#8322; + BME688 + BMP390</span>
+              <span class="spec-pill"><strong>Controls:</strong> Rotary Dial + Toggle + Snapshot</span>
+              <span class="spec-pill"><strong>Finish:</strong> Warm Parchment Ivory + Dotted Grille</span>
             </div>
           </div>
         </div>
 
-        <!-- 4-Card Summary Strip -->
+        <!-- 4-Card Interactive Form Factor Strip -->
         <div class="ff-grid">
-          <div class="ff-card">
+          <div class="ff-card active" data-card-device="monolith">
+            <span class="eyebrow">Pocket Audit</span>
+            <h4>Monolith</h4>
+            <p>Color TFT + tactile dial for flights, hotel sweeps, and decomposed Particulate / Gas / CO&#8322; telemetry.</p>
+          </div>
+          <div class="ff-card" data-card-device="pebble">
             <span class="eyebrow">Wearable</span>
             <h4>Pebble</h4>
             <p>Screenless disc with 3 swappable mounts (collar magnet, belt clip, woven pendant) for walks and commutes.</p>
           </div>
-          <div class="ff-card">
-            <span class="eyebrow">Pocket Audit</span>
-            <h4>Monolith</h4>
-            <p>Color TFT + tactile dial for flights, hotel check-in sweeps, and decomposed Particulate / Gas / CO&#8322; telemetry.</p>
-          </div>
-          <div class="ff-card">
+          <div class="ff-card" data-card-device="clock">
             <span class="eyebrow">Home Anchor</span>
             <h4>Clock</h4>
-            <p>Minimalist wall clock with peripheral RAG ring—maintaining a 24/7 home baseline while you travel.</p>
+            <p>Minimalist wall clock with peripheral Assay Gold ring—maintaining a 24/7 home baseline while you travel.</p>
           </div>
-          <div class="ff-card ff-card--accent">
+          <div class="ff-card" data-card-device="sushvaas">
             <span class="eyebrow eyebrow--agni">Remedial Action</span>
             <h4>Su-Shvaas</h4>
-            <p>Portable, high-output air purifier linked directly to your Shvaas meter for automatic room remediation.</p>
+            <p>Portable, high-output HEPA + carbon purifier linked directly to your Shvaas meter for automatic remediation.</p>
           </div>
         </div>
       </div>
@@ -213,9 +228,9 @@
     <section id="breath-ledger" class="section section--parchment">
       <div class="container">
         <span class="eyebrow eyebrow--agni">C4 &bull; Personal Exposure vs. Respiratory Reserve</span>
-        <h2>The Breath Ledger</h2>
+        <h2>The Breath Ledger &amp; 6-Month Risk Trajectory</h2>
         <p class="lead">
-          Every day carries environmental debits (particulates, stale CO&#8322;, dry cabins) and restorative credits (clean indoor hours, Su-Shvaas purification, pranayama). Tune the sliders and toggle <strong>Su-Shvaas Auto-Remediation</strong> to see your net ledger respond live.
+          Every day carries environmental debits (particulates, stale CO&#8322;, dry cabins) and restorative credits (clean indoor hours, Su-Shvaas purification, pranayama). Tune the sliders and toggle <strong>Su-Shvaas Auto-Remediation</strong> to see your ledger respond live.
         </p>
 
         <div class="ledger-shell">
@@ -223,70 +238,80 @@
             <div>
               <div class="slider-group">
                 <div class="slider-label">
-                  <span>Daily Unfiltered Exposure (PM&#8322;.&#8325;)</span>
-                  <span id="lbl-pm">48 &micro;g/m&sup3;</span>
+                  <span>6-Month Unfiltered Exposure (PM&#8322;.&#8325;)</span>
+                  <span id="lbl-pm" class="slider-value">48 &micro;g/m&sup3;</span>
                 </div>
                 <input id="sl-pm" class="sutra-slider" type="range" min="8" max="140" value="48" />
               </div>
 
               <div class="slider-group">
                 <div class="slider-label">
-                  <span>Indoor CO&#8322; &amp; Gas Strain</span>
-                  <span id="lbl-gas">Moderate (45)</span>
+                  <span>Gas / CO&#8322; / Pollen Insult Index</span>
+                  <span id="lbl-gas" class="slider-value">Moderate (45)</span>
                 </div>
-                <input id="sl-gas" class="sutra-slider" type="range" min="10" max="100" value="45" />
+                <input id="sl-gas" class="sutra-slider" type="range" min="5" max="100" value="45" />
               </div>
 
               <div class="slider-group">
                 <div class="slider-label">
-                  <span>Restoration Credits (Pranayama / Steam / Clean Sleep)</span>
-                  <span id="lbl-cred">+25% Buffer</span>
+                  <span>Restoration Credits (Pranayama / Nasya / Steam)</span>
+                  <span id="lbl-cred" class="slider-value">+28% Buffer</span>
                 </div>
-                <input id="sl-cred" class="sutra-slider" type="range" min="0" max="50" value="25" />
+                <input id="sl-cred" class="sutra-slider" type="range" min="0" max="50" value="28" />
               </div>
 
-              <div class="remediation-box">
+              <div class="remediation-card">
                 <div>
-                  <strong style="display: block; font-size: 0.92rem;">Su-Shvaas Auto-Remediation</strong>
+                  <strong style="display: block; font-size: 0.94rem; color: var(--masi);">Su-Shvaas Auto-Remediation</strong>
                   <span id="remed-status" style="font-size: 0.8rem; color: var(--ink-muted);">Linked to Shvaas meter — auto-scrubs indoor air when PM &gt; 15.</span>
                 </div>
-                <label class="toggle-switch">
+                <label class="pill-switch" aria-label="Toggle Su-Shvaas Auto-Remediation">
                   <input id="chk-sushvaas" type="checkbox" checked />
-                  <span>Active</span>
+                  <span class="pill-slider"></span>
                 </label>
               </div>
             </div>
 
             <div class="ledger-metrics">
               <div class="metric-card">
-                <span class="metric-label">Effective Inhaled PM</span>
-                <div id="met-eff-pm" class="metric-val metric-val--agni">18</div>
-                <span class="metric-sub">&micro;g/m&sup3; net daily dose</span>
+                <span class="metric-label">UK Biobank FEV&#8321; Pace</span>
+                <div id="out-pace" class="metric-val">1.08&times;</div>
+                <span class="metric-sub">Relative lung ageing pace (1.00&times; = WHO baseline).</span>
               </div>
 
-              <div class="metric-card metric-card--reserve">
-                <span class="metric-label">Respiratory Reserve</span>
-                <div id="met-reserve" class="metric-val metric-val--gold">84%</div>
-                <span class="metric-sub">6-month balance index</span>
+              <div class="metric-card metric-card--gold">
+                <span class="metric-label">AQLI Longevity Delta</span>
+                <div id="out-aqli" class="metric-val metric-val--gold">+2.4 yrs</div>
+                <span class="metric-sub">Life-years protected vs. raw city average.</span>
               </div>
 
               <div class="metric-card">
-                <span class="metric-label">Ledger Status</span>
-                <div id="met-state" class="metric-val" style="font-size: 1.65rem; padding-top: 0.35rem;">Balanced</div>
-                <span class="metric-sub">Wellness trend only</span>
+                <span class="metric-label">Berkeley Earth Load</span>
+                <div id="out-cigs" class="metric-val metric-val--agni">0.3 / day</div>
+                <span class="metric-sub">Net passive-cigarette risk equivalent.</span>
               </div>
 
               <div class="ledger-bar-wrap">
-                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 500;">
-                  <span>Net Breath Ledger Balance</span>
-                  <span id="met-bar-label" style="color: var(--rudraksha);">Su-Shvaas offsetting 62% of indoor debit</span>
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-size: 0.82rem; font-weight: 600;">
+                  <span>Respiratory Reserve Balance: <strong id="met-reserve" style="color: var(--agni);">86%</strong></span>
+                  <span id="met-bar-label" style="color: var(--rudraksha);">Su-Shvaas offsetting indoor exposure</span>
                 </div>
                 <div class="ledger-bar-track">
-                  <div id="met-bar-fill" class="ledger-bar-fill" style="width: 84%;"></div>
+                  <div id="met-bar-fill" class="ledger-bar-fill" style="width: 86%;"></div>
                 </div>
-                <span style="font-size: 0.76rem; color: var(--ink-subtle);">
-                  Non-diagnostic wellness trend; tracks personal inhaled exposure rather than city-wide averages.
+                <span id="met-eff-note" style="font-size: 0.78rem; color: var(--ink-muted);">
+                  Net Effective Personal PM&#8322;.&#8325;: <strong>16 &micro;g/m&sup3;</strong> (after Su-Shvaas &amp; restoration credits).
                 </span>
+              </div>
+
+              <div class="health-banner">
+                <div>
+                  <span class="health-banner-tag">Google Health API v4 Trend Correlation</span>
+                  <p>
+                    Correlates inhaled dose against rolling <strong>VO&#8322; max</strong>, <strong>overnight HRV</strong>, and <strong>respiratory rate</strong> drift—highlighting environmental recovery patterns, never medical diagnosis.
+                  </p>
+                </div>
+                <span class="health-pill">Wellness Trend Only</span>
               </div>
             </div>
           </div>
@@ -398,564 +423,814 @@
   </footer>
 
   <!-- =======================================================================
-       INTERACTIVE 3D HARDWARE ENGINE (Monolith Reused + Pebble, Clock, Su-Shvaas)
-       + COMPANION LANGUAGE SWITCHER + BREATH LEDGER
+       INTERACTIVE LOGIC (UMD Three.js 3D Studio + Companion + Breath Ledger)
        ======================================================================= -->
-  <script type="module">
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+  <script>
+    (function () {
+      // ---------------------------------------------------------------------
+      // A. INTERACTIVE 3D STUDIO (Three.js UMD r128 — 100% file:// compatible)
+      // ---------------------------------------------------------------------
+      const vp = document.getElementById('shvaas-3d-canvas');
+      if (typeof THREE !== 'undefined' && vp) {
+        const d3State = {
+          device: 'monolith',
+          mode: 0,
+          allergyLed: false,
+          snapCount: 14,
+          snapUntil: 0,
+          snapAnim: 0,
+          dialCur: 0,
+          dialTgt: 0,
+          toggleCur: 1,
+          toggleTgt: 1,
+          camLerp: false,
+          camPos: new THREE.Vector3(6.8, 2.7, 13.6),
+          camLook: new THREE.Vector3(0, -0.1, 0),
+        };
 
-    const vp = document.getElementById('shvaas-3d-canvas');
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#F3EFE6');
+        const CAM_PRESETS = {
+          hero:     { pos: new THREE.Vector3(6.8, 2.7, 13.6), look: new THREE.Vector3(0, -0.1, 0) },
+          front:    { pos: new THREE.Vector3(0, 0.2, 13.0),   look: new THREE.Vector3(0, 0.1, 0) },
+          controls: { pos: new THREE.Vector3(4.1, -1.7, 7.6), look: new THREE.Vector3(2.3, -2.0, 0.9) },
+          back:     { pos: new THREE.Vector3(-6.2, 2.2, -13.4), look: new THREE.Vector3(0, 0, 0) },
+        };
 
-    const camera = new THREE.PerspectiveCamera(34, vp.clientWidth / vp.clientHeight, 0.1, 100);
-    camera.position.set(6.5, 2.5, 13.5);
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color('#F3EFE6');
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setSize(vp.clientWidth, vp.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    vp.appendChild(renderer.domElement);
+        const camera = new THREE.PerspectiveCamera(34, vp.clientWidth / vp.clientHeight, 0.1, 100);
+        camera.position.copy(CAM_PRESETS.hero.pos);
 
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
-    roomEnv.dispose();
-    pmrem.dispose();
+        const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        renderer.setSize(vp.clientWidth, vp.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        vp.appendChild(renderer.domElement);
 
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
-    controls.minDistance = 5.5;
-    controls.maxDistance = 22;
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.06;
+        controls.minDistance = 5.5;
+        controls.maxDistance = 22;
+        controls.target.copy(CAM_PRESETS.hero.look);
+        controls.addEventListener('start', function () { d3State.camLerp = false; });
 
-    scene.add(new THREE.HemisphereLight(0xFAF8F3, 0xD49B35, 0.65));
-    const keyLight = new THREE.DirectionalLight(0xFAF8F3, 1.45);
-    keyLight.position.set(9, 13, 11);
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
-    scene.add(keyLight);
+        // Studio Lighting
+        scene.add(new THREE.HemisphereLight(0xFAF8F3, 0xD49B35, 0.85));
+        const keyLight = new THREE.DirectionalLight(0xFAF8F3, 1.15);
+        keyLight.position.set(9, 13, 11);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = 1024;
+        keyLight.shadow.mapSize.height = 1024;
+        keyLight.shadow.bias = -0.0005;
+        scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xF3EFE6, 0.55);
-    fillLight.position.set(-10, 5, 7);
-    scene.add(fillLight);
+        const fillLight = new THREE.DirectionalLight(0xF3EFE6, 0.55);
+        fillLight.position.set(-10, 5, 7);
+        scene.add(fillLight);
 
-    // Strict Sutra Labs Materials
-    const ivoryMat = new THREE.MeshPhysicalMaterial({ color: 0xFAF8F3, roughness: 0.42, metalness: 0.03, clearcoat: 0.08 });
-    const parchmentMat = new THREE.MeshPhysicalMaterial({ color: 0xF3EFE6, roughness: 0.55, metalness: 0.02 });
-    const masiMat = new THREE.MeshPhysicalMaterial({ color: 0x1C1E21, roughness: 0.25, metalness: 0.12, clearcoat: 0.6 });
-    const matteMasiMat = new THREE.MeshStandardMaterial({ color: 0x1C1E21, roughness: 0.78, metalness: 0.15 });
-    const agniMat = new THREE.MeshStandardMaterial({ color: 0xD8522B, roughness: 0.36, metalness: 0.08 });
-    const assayMat = new THREE.MeshStandardMaterial({ color: 0xD49B35, roughness: 0.32, metalness: 0.72 });
-    const rudraMat = new THREE.MeshStandardMaterial({ color: 0x5C3D2E, roughness: 0.62, metalness: 0.05 });
+        const rimLight = new THREE.DirectionalLight(0xFAF8F3, 0.5);
+        rimLight.position.set(-4, 9, -11);
+        scene.add(rimLight);
 
-    function rrShape(w, h, r) {
-      const s = new THREE.Shape(); const x = -w / 2, y = -h / 2;
-      s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
-      s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
-      s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
-      return s;
-    }
+        const shadowFloor = new THREE.Mesh(
+          new THREE.PlaneGeometry(36, 36),
+          new THREE.ShadowMaterial({ opacity: 0.14 })
+        );
+        shadowFloor.rotation.x = -Math.PI / 2;
+        shadowFloor.position.y = -3.85;
+        shadowFloor.receiveShadow = true;
+        scene.add(shadowFloor);
 
-    // =========================================================================
-    // 1. MONOLITH (Extracted & Adapted from Legacy index.html)
-    // =========================================================================
-    const monolithGroup = new THREE.Group();
-    const pickMeshes = [];
-    const monoState = { mode: 0, snapCount: 14, snapUntil: 0, snapAnim: 0, dialCur: 0, dialTgt: 0, toggleCur: 1, toggleTgt: 1 };
+        // Strict Sutra Labs 6-Color Materials
+        const ivoryMat = new THREE.MeshStandardMaterial({ color: 0xFAF8F3, roughness: 0.42, metalness: 0.04 });
+        const parchmentMat = new THREE.MeshStandardMaterial({ color: 0xF3EFE6, roughness: 0.55, metalness: 0.02 });
+        const masiMat = new THREE.MeshStandardMaterial({ color: 0x1C1E21, roughness: 0.22, metalness: 0.18 });
+        const matteMasiMat = new THREE.MeshStandardMaterial({ color: 0x1C1E21, roughness: 0.78, metalness: 0.12 });
+        const agniMat = new THREE.MeshStandardMaterial({ color: 0xD8522B, roughness: 0.36, metalness: 0.08 });
+        const assayMat = new THREE.MeshStandardMaterial({ color: 0xD49B35, roughness: 0.28, metalness: 0.72 });
+        const rudraMat = new THREE.MeshStandardMaterial({ color: 0x5C3D2E, roughness: 0.62, metalness: 0.06 });
 
-    const scrCanvas = document.createElement('canvas');
-    scrCanvas.width = 768; scrCanvas.height = 480;
-    const sctx = scrCanvas.getContext('2d');
-    const scrTex = new THREE.CanvasTexture(scrCanvas);
-    scrTex.colorSpace = THREE.SRGBColorSpace;
+        function rrShape(w, h, r) {
+          const s = new THREE.Shape();
+          const x = -w / 2, y = -h / 2;
+          s.moveTo(x + r, y);
+          s.lineTo(x + w - r, y);
+          s.quadraticCurveTo(x + w, y, x + w, y + r);
+          s.lineTo(x + w, y + h - r);
+          s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          s.lineTo(x + r, y + h);
+          s.quadraticCurveTo(x, y + h, x, y + h - r);
+          s.lineTo(x, y + r);
+          s.quadraticCurveTo(x, y, x + r, y);
+          return s;
+        }
 
-    function rr(ctx, x, y, w, h, r, fill, stroke = null, lw = 1) {
-      ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
-      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
-    }
+        function drawRoundRect(ctx, x, y, w, h, r, fill, stroke, lw) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + w - r, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+          ctx.lineTo(x + w, y + h - r);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          ctx.lineTo(x + r, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+          ctx.lineTo(x, y + r);
+          ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+          if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+          if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; ctx.stroke(); }
+        }
 
-    function drawMonoScreen(t) {
-      const W = 768, H = 480;
-      const now = performance.now();
-      sctx.fillStyle = '#1C1E21'; sctx.fillRect(0, 0, W, H);
-      sctx.fillStyle = '#25282C'; sctx.fillRect(0, 0, W, 52);
+        function drawMandala(ctx, cx, cy, sp, r, col, accent) {
+          for (let row = -1; row <= 1; row++) {
+            for (let colIdx = -1; colIdx <= 1; colIdx++) {
+              ctx.beginPath();
+              const mid = row === 0 && colIdx === 0;
+              ctx.arc(cx + colIdx * sp, cy + row * sp, mid && accent ? r * 1.15 : r, 0, Math.PI * 2);
+              ctx.fillStyle = mid && accent ? '#D8522B' : col;
+              ctx.fill();
+            }
+          }
+        }
 
-      const badges = [
-        { label: 'DECOMPOSED RAG', c: '#D49B35' },
-        { label: 'FLIGHT CABIN', c: '#FAF8F3' },
-        { label: 'HOTEL AUDIT', c: '#D49B35' },
-        { label: 'GAS / E-NOSE', c: '#D8522B' },
-      ];
-      const b = badges[monoState.mode];
-      rr(sctx, 20, 11, 225, 30, 8, 'rgba(250,248,243,0.08)', b.c, 1);
-      sctx.fillStyle = b.c; sctx.font = '600 13px Inter, sans-serif';
-      sctx.textAlign = 'left'; sctx.textBaseline = 'middle';
-      sctx.fillText('● ' + b.label, 32, 26.5);
+        // -------------------------------------------------------------------
+        // 1. MONOLITH (Full Legacy Port: Front/Back Textures, 4 Modes, Dial, Toggle, Snap, LED)
+        // -------------------------------------------------------------------
+        const monolithGroup = new THREE.Group();
+        const pickMeshes = [];
 
-      sctx.fillStyle = '#F3EFE6'; sctx.font = '400 13px Inter, sans-serif';
-      sctx.textAlign = 'right'; sctx.fillText('SHVAAS • BLE • 89%', W - 24, 26.5);
+        function makeFrontTex() {
+          const W = 1840, H = 1480;
+          const c = document.createElement('canvas'); c.width = W; c.height = H;
+          const ctx = c.getContext('2d');
+          const px = function (x, y) { return [W / 2 + x * 200, H / 2 - y * 200]; };
 
-      if (monoState.mode === 0) {
-        rr(sctx, 24, 74, 290, 376, 16, 'rgba(250,248,243,0.04)', 'rgba(250,248,243,0.12)');
-        sctx.textAlign = 'left'; sctx.fillStyle = '#D49B35';
-        sctx.font = '600 12px Inter, sans-serif'; sctx.fillText('PERSONAL VS CITY', 44, 104);
-        sctx.fillStyle = '#FAF8F3'; sctx.font = '600 70px Inter, sans-serif'; sctx.fillText('18', 44, 184);
-        sctx.fillStyle = '#F3EFE6'; sctx.font = '400 14px Inter, sans-serif'; sctx.fillText('µg/m³ PM2.5 HERE', 44, 234);
-        sctx.fillStyle = '#D49B35'; sctx.font = '600 13px Inter, sans-serif'; sctx.fillText('SU-SHVAAS: LINKED', 44, 395);
+          const pL = px(-3.98, 3.32);
+          drawMandala(ctx, pL[0], pL[1], 10, 2.7, '#5C3D2E', true);
+          ctx.fillStyle = '#1C1E21'; ctx.font = '600 22px Inter, sans-serif';
+          ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+          ctx.fillText('S U T R A   L A B S', pL[0] + 26, pL[1] + 1);
 
-        const rows = [
-          { t: 'PARTICULATE (PM2.5)', v: '18 µg/m³', p: 0.25, c: '#D49B35' },
-          { t: 'GASEOUS / VOC', v: '110 idx', p: 0.48, c: '#FAF8F3' },
-          { t: 'VENTILATION (CO₂)', v: '780 ppm', p: 0.42, c: '#D49B35' },
-        ];
-        rows.forEach((r, i) => {
-          const y0 = 74 + i * 130;
-          rr(sctx, 334, y0, 410, 114, 14, 'rgba(250,248,243,0.04)', 'rgba(250,248,243,0.1)');
-          sctx.textAlign = 'left'; sctx.fillStyle = '#D49B35'; sctx.font = '600 12px Inter, sans-serif';
-          sctx.fillText(r.t, 354, y0 + 28);
-          sctx.fillStyle = '#FAF8F3'; sctx.font = '600 28px Inter, sans-serif'; sctx.fillText(r.v, 354, y0 + 62);
-          rr(sctx, 354, y0 + 88, 370, 8, 4, 'rgba(250,248,243,0.12)');
-          rr(sctx, 354, y0 + 88, 370 * r.p, 8, 4, r.c);
+          const pR = px(4.02, 3.32);
+          ctx.fillStyle = 'rgba(28,30,33,0.68)'; ctx.font = '700 18px Inter, sans-serif';
+          ctx.textAlign = 'right'; ctx.fillText('SHVAAS', pR[0], pR[1] + 1);
+
+          const pD = px(3.15, -1.55);
+          [-Math.PI * 0.75, -Math.PI * 0.25, Math.PI * 0.25, Math.PI * 0.75].forEach(function (a, i) {
+            ctx.beginPath();
+            ctx.arc(pD[0] + Math.cos(a) * 144, pD[1] + Math.sin(a) * 144, i === 0 ? 4.5 : 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = i === 0 ? '#D8522B' : 'rgba(92,61,46,0.5)';
+            ctx.fill();
+          });
+
+          ctx.font = '700 14px Inter, sans-serif'; ctx.textAlign = 'right';
+          ctx.fillStyle = 'rgba(28,30,33,0.65)';
+          [{ t: 'AUTO', y: -1.62 }, { t: 'FLIGHT', y: -2.18 }, { t: 'AUDIT', y: -2.74 }].forEach(function (it) {
+            const pS = px(1.24, it.y);
+            ctx.fillText(it.t, pS[0], pS[1]);
+            ctx.fillRect(pS[0] + 10, pS[1] - 1, 12, 2);
+          });
+
+          const pB = px(3.15, -3.38);
+          ctx.textAlign = 'center'; ctx.fillText('SNAPSHOT', pB[0], pB[1]);
+
+          const tex = new THREE.CanvasTexture(c);
+          tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+
+        function makeBackTex() {
+          const W = 1840, H = 1480;
+          const c = document.createElement('canvas'); c.width = W; c.height = H;
+          const ctx = c.getContext('2d');
+          const cx = W / 2, cy = H / 2 + 10;
+
+          ctx.strokeStyle = 'rgba(92,61,46,0.16)'; ctx.lineWidth = 22;
+          ctx.beginPath(); ctx.arc(cx, cy - 20, 315, 0, Math.PI * 2); ctx.stroke();
+
+          drawRoundRect(ctx, cx - 11, cy + 335, 22, 92, 11, 'rgba(92,61,46,0.16)');
+          drawMandala(ctx, cx, cy - 55, 26, 6.2, 'rgba(92,61,46,0.65)', true);
+
+          ctx.fillStyle = 'rgba(28,30,33,0.75)'; ctx.font = '600 32px Inter, sans-serif';
+          ctx.textAlign = 'center'; ctx.fillText('S U T R A   S H V A A S', cx, cy + 40);
+
+          ctx.fillStyle = 'rgba(92,61,46,0.55)'; ctx.font = '500 20px Inter, sans-serif';
+          ctx.fillText('SEN55 + SCD40 + BME688 + BMP390 • SUTRA-LABS.COM', cx, H - 145);
+
+          const tex = new THREE.CanvasTexture(c);
+          tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+
+        const scrCanvas = document.createElement('canvas');
+        scrCanvas.width = 768; scrCanvas.height = 480;
+        const sctx = scrCanvas.getContext('2d');
+        const scrTex = new THREE.CanvasTexture(scrCanvas);
+        scrTex.encoding = THREE.sRGBEncoding;
+
+        function drawScreen(t) {
+          const W = 768, H = 480;
+          const now = performance.now();
+          sctx.fillStyle = '#1C1E21'; sctx.fillRect(0, 0, W, H);
+          sctx.fillStyle = '#24272B'; sctx.fillRect(0, 0, W, 52);
+
+          const badges = [
+            { label: 'DECOMPOSED RAG', c: '#D49B35' },
+            { label: 'FLIGHT CABIN', c: '#FAF8F3' },
+            { label: 'HOTEL AUDIT', c: '#D49B35' },
+            { label: 'SEWER / GAS E-NOSE', c: '#D8522B' },
+          ];
+          const b = badges[d3State.mode];
+          drawRoundRect(sctx, 20, 11, 235, 30, 8, 'rgba(250,248,243,0.06)', b.c, 1.2);
+          sctx.fillStyle = b.c; sctx.font = '600 13px Inter, sans-serif';
+          sctx.textAlign = 'left'; sctx.textBaseline = 'middle';
+          sctx.fillText('● ' + b.label, 32, 26.5);
+
+          sctx.fillStyle = '#F3EFE6'; sctx.font = '400 13px Inter, sans-serif';
+          sctx.textAlign = 'right'; sctx.fillText('SHVAAS • BLE • 89%', W - 24, 26.5);
+
+          if (d3State.mode === 0) {
+            drawRoundRect(sctx, 24, 74, 290, 376, 16, 'rgba(250,248,243,0.04)', 'rgba(250,248,243,0.1)');
+            sctx.textAlign = 'left'; sctx.fillStyle = '#D49B35';
+            sctx.font = '600 12px Inter, sans-serif'; sctx.fillText('STREET VS CITY', 44, 104);
+            sctx.fillStyle = '#FAF8F3'; sctx.font = '600 72px Inter, sans-serif'; sctx.fillText('38', 44, 184);
+            sctx.fillStyle = '#F3EFE6'; sctx.font = '400 14px Inter, sans-serif'; sctx.fillText('µg/m³ PM2.5 HERE', 44, 236);
+            drawRoundRect(sctx, 44, 264, 195, 30, 8, 'rgba(212,155,53,0.16)');
+            sctx.fillStyle = '#D49B35'; sctx.font = '600 13px Inter, sans-serif'; sctx.fillText('-67% vs CITY (114)', 56, 279);
+            sctx.fillStyle = '#FAF8F3'; sctx.font = '600 12px Inter, sans-serif'; sctx.fillText('SU-SHVAAS: LINKED', 44, 412);
+
+            const rows = [
+              { t: 'PARTICULATE (PM2.5)', v: '38 µg/m³', s: 'CLEAN', p: 0.28, c: '#D49B35' },
+              { t: 'GASEOUS / TOXIC (VOC)', v: '210 idx', s: 'HIGH GAS', p: 0.78, c: '#D8522B' },
+              { t: 'VENTILATION (TRUE CO₂)', v: '940 ppm', s: 'MODERATE', p: 0.56, c: '#D49B35' },
+            ];
+            rows.forEach(function (r, i) {
+              const y0 = 74 + i * 130;
+              drawRoundRect(sctx, 334, y0, 410, 114, 14, 'rgba(250,248,243,0.04)', 'rgba(250,248,243,0.1)');
+              sctx.textAlign = 'left'; sctx.fillStyle = '#D49B35'; sctx.font = '600 12px Inter, sans-serif';
+              sctx.fillText(r.t, 354, y0 + 28);
+              sctx.fillStyle = '#FAF8F3'; sctx.font = '600 28px Inter, sans-serif'; sctx.fillText(r.v, 354, y0 + 62);
+              sctx.textAlign = 'right'; sctx.fillStyle = r.c; sctx.font = '600 12px Inter, sans-serif';
+              sctx.fillText('● ' + r.s, 724, y0 + 62);
+              drawRoundRect(sctx, 354, y0 + 88, 370, 9, 4, 'rgba(250,248,243,0.12)');
+              drawRoundRect(sctx, 354, y0 + 88, 370 * r.p, 9, 4, r.c);
+            });
+          } else if (d3State.mode === 1) {
+            drawRoundRect(sctx, 24, 74, 348, 116, 14, 'rgba(250,248,243,0.05)', '#D49B35', 1.2);
+            sctx.textAlign = 'left'; sctx.fillStyle = '#D49B35'; sctx.font = '600 12px Inter, sans-serif';
+            sctx.fillText('CABIN ALTITUDE', 44, 102);
+            sctx.fillStyle = '#FAF8F3'; sctx.font = '600 46px Inter, sans-serif'; sctx.fillText('8,000 ft', 44, 150);
+
+            drawRoundRect(sctx, 392, 74, 352, 116, 14, 'rgba(216,82,43,0.18)', '#D8522B', 1.5);
+            sctx.fillStyle = '#D8522B'; sctx.font = '600 12px Inter, sans-serif';
+            sctx.fillText('DRY CABIN ALERT', 414, 102);
+            sctx.fillStyle = '#FAF8F3'; sctx.font = '600 44px Inter, sans-serif'; sctx.fillText('12% RH', 414, 150);
+
+            drawRoundRect(sctx, 24, 210, 720, 240, 14, 'rgba(250,248,243,0.04)', 'rgba(250,248,243,0.1)');
+            sctx.fillStyle = '#F3EFE6'; sctx.font = '600 12px Inter, sans-serif';
+            sctx.fillText('CABIN CO₂ CURVE — REMINDER: WARM SIPS & BHRAMARI ON ARRIVAL', 44, 238);
+            sctx.beginPath();
+            for (let i = 0; i <= 48; i++) {
+              const u = i / 48;
+              const x = 52 + u * 668;
+              const v = 0.22 + 0.56 * Math.exp(-Math.pow((u - 0.35) / 0.15, 2)) + 0.36 * u + 0.04 * Math.sin(u * 12 - t * 2);
+              const y = 272 + 136 * (1 - Math.min(0.95, Math.max(0.1, v)));
+              if (i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+            }
+            sctx.strokeStyle = '#D8522B'; sctx.lineWidth = 3.2; sctx.stroke();
+          } else if (d3State.mode === 2) {
+            drawRoundRect(sctx, 24, 72, 720, 78, 14, 'rgba(216,82,43,0.22)', '#D8522B', 2);
+            sctx.textAlign = 'left'; sctx.fillStyle = '#FAF8F3'; sctx.font = '600 20px Inter, sans-serif';
+            sctx.fillText('▲ HOTEL CHECK-IN SWEEP: MOLD & VOC ALERT', 46, 102);
+            sctx.fillStyle = '#F3EFE6'; sctx.font = '400 12px Inter, sans-serif';
+            sctx.fillText('FLOOR 4 EAST WING • 72% RH • AUTO-TRIGGERING SU-SHVAAS PURIFIER', 46, 128);
+
+            const cols = [
+              { k: 'PM2.5', v: '58 µg/m³', c: '#D49B35' },
+              { k: 'TVOC', v: '245 idx', c: '#D8522B' },
+              { k: 'HUMIDITY', v: '72% RH', c: '#D8522B' },
+            ];
+            cols.forEach(function (m, i) {
+              const x = 24 + i * 246;
+              drawRoundRect(sctx, x, 170, 228, 140, 14, 'rgba(250,248,243,0.04)', 'rgba(250,248,243,0.1)');
+              sctx.fillStyle = '#F3EFE6'; sctx.font = '600 12px Inter, sans-serif'; sctx.fillText(m.k, x + 20, 200);
+              sctx.fillStyle = m.c; sctx.font = '600 34px Inter, sans-serif'; sctx.fillText(m.v, x + 20, 255);
+            });
+            drawRoundRect(sctx, 24, 330, 720, 118, 14, 'rgba(250,248,243,0.04)', '#D49B35');
+            sctx.fillStyle = '#D49B35'; sctx.font = '600 13px Inter, sans-serif';
+            sctx.fillText('ROOM-SWAP EVIDENCE READY • SU-SHVAAS ACTIVE', 44, 370);
+            sctx.fillStyle = '#FAF8F3'; sctx.font = '400 15px Inter, sans-serif';
+            sctx.fillText('Press Snapshot to stamp barometric floor delta (+12.4m) & room telemetry.', 44, 405);
+          } else {
+            const pulse = 0.78 + 0.22 * Math.sin(t * 5);
+            drawRoundRect(sctx, 24, 74, 720, 130, 16, 'rgba(216,82,43,' + (0.25 * pulse) + ')', '#D8522B', 2.2);
+            sctx.textAlign = 'left'; sctx.fillStyle = '#D49B35'; sctx.font = '600 13px Inter, sans-serif';
+            sctx.fillText('BME688 AI E-NOSE • SEWER / LANDFILL PLUME FINGERPRINT', 48, 108);
+            sctx.fillStyle = '#FAF8F3'; sctx.font = '600 30px Inter, sans-serif';
+            sctx.fillText('H₂S / CH₄ / NH₃ DETECTED (LOW PM)', 48, 152);
+            sctx.fillStyle = '#F3EFE6'; sctx.font = '400 13px Inter, sans-serif';
+            sctx.fillText('PM2.5 IS LOW (22 µg/m³) — GAS RISK IS HIGH • LOGGED TO BREATH LEDGER', 48, 184);
+
+            drawRoundRect(sctx, 24, 224, 720, 224, 14, 'rgba(250,248,243,0.04)', 'rgba(250,248,243,0.1)');
+            sctx.fillStyle = '#D49B35'; sctx.font = '600 14px Inter, sans-serif';
+            sctx.fillText('ACTION: DO NOT DEEP-BREATHE HERE • RELOCATE UPWIND', 48, 268);
+            sctx.fillStyle = '#FAF8F3'; sctx.font = '400 16px Inter, sans-serif';
+            sctx.fillText('Evening temperature inversion trapping drain & waste off-gassing.', 48, 308);
+            sctx.fillStyle = '#D49B35'; sctx.font = '600 13px Inter, sans-serif';
+            sctx.fillText('INVOKE COMPANION INDOORS: SU-SHVAAS SCRUB + 4:8 CALM EXHALE', 48, 376);
+          }
+
+          if (d3State.allergyLed) {
+            drawRoundRect(sctx, 20, H - 52, W - 40, 38, 8, 'rgba(216,82,43,0.92)');
+            sctx.fillStyle = '#FAF8F3'; sctx.font = '600 14px Inter, sans-serif'; sctx.textAlign = 'center';
+            sctx.fillText('▲ PERSONAL ALLERGY TRIGGER ACTIVE • BEZEL LED ON', W / 2, H - 33);
+          }
+
+          if (now < d3State.snapUntil) {
+            sctx.fillStyle = 'rgba(28,30,33,0.88)'; sctx.fillRect(0, 52, W, H - 52);
+            drawRoundRect(sctx, 134, 160, 500, 170, 16, '#1C1E21', '#D8522B', 2);
+            sctx.textAlign = 'center'; sctx.fillStyle = '#D49B35'; sctx.font = '600 22px Inter, sans-serif';
+            sctx.fillText('✓ SHVAAS AUDIT #' + d3State.snapCount + ' LOGGED', W / 2, 214);
+            sctx.fillStyle = '#FAF8F3'; sctx.font = '400 14px Inter, sans-serif';
+            sctx.fillText('STAMPED TO 16MB FLASH FOR ROOM / BREATH LEDGER', W / 2, 260);
+          }
+          scrTex.needsUpdate = true;
+        }
+
+        // Chamfered Monolith Body via ExtrudeGeometry
+        const monoBodyGeo = new THREE.ExtrudeGeometry(rrShape(8.9, 7.1, 0.32), {
+          depth: 1.72,
+          bevelEnabled: true,
+          bevelThickness: 0.14,
+          bevelSize: 0.14,
+          bevelSegments: 5
         });
-      } else if (monoState.mode === 1) {
-        rr(sctx, 24, 74, 348, 120, 14, 'rgba(250,248,243,0.05)', '#D49B35');
-        sctx.textAlign = 'left'; sctx.fillStyle = '#D49B35'; sctx.font = '600 12px Inter, sans-serif';
-        sctx.fillText('CABIN ALTITUDE', 44, 104);
-        sctx.fillStyle = '#FAF8F3'; sctx.font = '600 44px Inter, sans-serif'; sctx.fillText('8,000 ft', 44, 152);
+        monoBodyGeo.center();
+        const monoBody = new THREE.Mesh(monoBodyGeo, ivoryMat);
+        monoBody.castShadow = true; monoBody.receiveShadow = true;
+        monolithGroup.add(monoBody);
 
-        rr(sctx, 392, 74, 352, 120, 14, 'rgba(216,82,43,0.18)', '#D8522B');
-        sctx.fillStyle = '#D8522B'; sctx.font = '600 12px Inter, sans-serif';
-        sctx.fillText('DRY CABIN ALERT', 414, 104);
-        sctx.fillStyle = '#FAF8F3'; sctx.font = '600 44px Inter, sans-serif'; sctx.fillText('12% RH', 414, 152);
+        const fMark = new THREE.Mesh(
+          new THREE.PlaneGeometry(9.2, 7.4),
+          new THREE.MeshBasicMaterial({ map: makeFrontTex(), transparent: true, depthWrite: false })
+        );
+        fMark.position.z = 1.005;
+        monolithGroup.add(fMark);
 
-        rr(sctx, 24, 214, 720, 236, 14, 'rgba(250,248,243,0.04)', 'rgba(250,248,243,0.12)');
-        sctx.fillStyle = '#F3EFE6'; sctx.font = '600 13px Inter, sans-serif';
-        sctx.fillText('CABIN CO₂ TREND — REMINDER: WARM SIPS & BHRAMARI ON ARRIVAL', 44, 246);
-        sctx.beginPath();
-        for (let i = 0; i <= 40; i++) {
-          const u = i / 40;
-          const x = 52 + u * 660;
-          const y = 370 - Math.sin(u * 6 + t * 1.5) * 28 - u * 45;
-          if (i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+        const bMark = new THREE.Mesh(
+          new THREE.PlaneGeometry(9.2, 7.4),
+          new THREE.MeshBasicMaterial({ map: makeBackTex(), transparent: true, depthWrite: false })
+        );
+        bMark.rotation.y = Math.PI;
+        bMark.position.z = -1.005;
+        monolithGroup.add(bMark);
+
+        const bezel = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(rrShape(8.26, 4.18, 0.18), { depth: 0.04, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 3 }),
+          masiMat
+        );
+        bezel.position.set(0, 1.08, 0.975);
+        monolithGroup.add(bezel);
+
+        const disp = new THREE.Mesh(new THREE.PlaneGeometry(7.72, 3.86), new THREE.MeshBasicMaterial({ map: scrTex }));
+        disp.position.set(0, 1.08, 1.035);
+        monolithGroup.add(disp);
+
+        const ledMat = new THREE.MeshStandardMaterial({ color: 0x1C1E21, emissive: 0xD8522B, emissiveIntensity: 0 });
+        const ledMesh = new THREE.Mesh(new THREE.CircleGeometry(0.065, 16), ledMat);
+        ledMesh.position.set(3.96, 3.03, 1.038);
+        monolithGroup.add(ledMesh);
+
+        // Dotted-matrix grille (23 x 11)
+        const dotGeo = new THREE.CylinderGeometry(0.052, 0.052, 0.05, 12);
+        dotGeo.rotateX(Math.PI / 2);
+        const grille = new THREE.InstancedMesh(dotGeo, matteMasiMat, 23 * 11);
+        const dummy = new THREE.Object3D();
+        let idx = 0;
+        for (let r = 0; r < 11; r++) {
+          for (let c = 0; c < 23; c++) {
+            dummy.position.set(-3.96 + c * 0.205, -1.30 - r * 0.195, 0.994);
+            dummy.rotation.set(0, 0, 0);
+            dummy.updateMatrix();
+            grille.setMatrixAt(idx++, dummy.matrix);
+          }
         }
-        sctx.strokeStyle = '#D8522B'; sctx.lineWidth = 3; sctx.stroke();
-      } else if (monoState.mode === 2) {
-        rr(sctx, 24, 74, 720, 90, 14, 'rgba(216,82,43,0.2)', '#D8522B');
-        sctx.textAlign = 'left'; sctx.fillStyle = '#FAF8F3'; sctx.font = '600 22px Inter, sans-serif';
-        sctx.fillText('HOTEL ROOM SWEEP: ELEVATED VOC & HUMIDITY', 46, 108);
-        sctx.fillStyle = '#F3EFE6'; sctx.font = '400 13px Inter, sans-serif';
-        sctx.fillText('AUTO-TRIGGERING SU-SHVAAS PORTABLE PURIFIER', 46, 138);
+        grille.instanceMatrix.needsUpdate = true;
+        monolithGroup.add(grille);
 
-        rr(sctx, 24, 190, 720, 250, 14, 'rgba(250,248,243,0.04)', '#D49B35');
-        sctx.fillStyle = '#D49B35'; sctx.font = '600 14px Inter, sans-serif';
-        sctx.fillText('PM2.5: 54 µg/m³  •  TVOC: 230 idx  •  RH: 71%', 48, 250);
-        sctx.fillStyle = '#FAF8F3'; sctx.font = '400 16px Inter, sans-serif';
-        sctx.fillText('Press Snapshot to stamp room evidence to your Breath Ledger.', 48, 310);
-      } else {
-        rr(sctx, 24, 74, 720, 140, 14, 'rgba(216,82,43,0.22)', '#D8522B');
-        sctx.textAlign = 'left'; sctx.fillStyle = '#D49B35'; sctx.font = '600 13px Inter, sans-serif';
-        sctx.fillText('BME688 AI E-NOSE FINGERPRINT', 48, 110);
-        sctx.fillStyle = '#FAF8F3'; sctx.font = '600 32px Inter, sans-serif';
-        sctx.fillText('TOXIC GAS PLUME (LOW PM)', 48, 158);
-        rr(sctx, 24, 236, 720, 210, 14, 'rgba(250,248,243,0.04)', 'rgba(250,248,243,0.12)');
-        sctx.fillStyle = '#F3EFE6'; sctx.font = '400 16px Inter, sans-serif';
-        sctx.fillText('PM2.5 is low, but gas risk is high. Relocate indoors before breathwork.', 48, 310);
-      }
+        // Rotary Dial
+        const dialGrp = new THREE.Group(); dialGrp.position.set(3.15, -1.55, 1.0); monolithGroup.add(dialGrp);
+        const dialRotor = new THREE.Group(); dialGrp.add(dialRotor);
+        const dialCylGeo = new THREE.CylinderGeometry(0.54, 0.56, 0.36, 36); dialCylGeo.rotateX(Math.PI / 2);
+        const dialCyl = new THREE.Mesh(dialCylGeo, assayMat);
+        dialCyl.position.z = 0.18; dialCyl.userData = { ctrl: 'dial' }; dialRotor.add(dialCyl); pickMeshes.push(dialCyl);
+        const dialInd = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.22, 0.02), agniMat);
+        dialInd.position.set(0, 0.28, 0.37); dialRotor.add(dialInd);
 
-      if (now < monoState.snapUntil) {
-        sctx.fillStyle = 'rgba(28,30,33,0.88)'; sctx.fillRect(0, 52, W, H - 52);
-        rr(sctx, 134, 160, 500, 160, 16, '#1C1E21', '#D8522B', 2);
-        sctx.textAlign = 'center'; sctx.fillStyle = '#D49B35'; sctx.font = '600 22px Inter, sans-serif';
-        sctx.fillText(`✓ SHVAAS AUDIT #${monoState.snapCount} LOGGED`, W / 2, 220);
-        sctx.fillStyle = '#FAF8F3'; sctx.font = '400 14px Inter, sans-serif';
-        sctx.fillText('Stamped to 16MB offline flash', W / 2, 262);
-      }
-      scrTex.needsUpdate = true;
-    }
+        // Toggle Switch
+        const togGrp = new THREE.Group(); togGrp.position.set(1.62, -2.18, 1.0); monolithGroup.add(togGrp);
+        const togSlot = new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(0.24, 1.44, 0.12), { depth: 0.04, bevelEnabled: false }), matteMasiMat);
+        togSlot.position.z = -0.01; togSlot.userData = { ctrl: 'toggle' }; togGrp.add(togSlot); pickMeshes.push(togSlot);
+        const togPivot = new THREE.Group(); togPivot.position.set(0, 0.46, 0.04); togGrp.add(togPivot);
+        const togLevGeo = new THREE.CylinderGeometry(0.095, 0.075, 0.42, 16); togLevGeo.rotateX(Math.PI / 2);
+        const togLever = new THREE.Mesh(togLevGeo, assayMat);
+        togLever.position.z = 0.19; togLever.userData = { ctrl: 'toggle' }; togPivot.add(togLever); pickMeshes.push(togLever);
 
-    const monoBody = new THREE.Mesh(new RoundedBoxGeometry(9.2, 7.4, 2.0, 6, 0.26), ivoryMat);
-    monoBody.castShadow = true; monoBody.receiveShadow = true;
-    monolithGroup.add(monoBody);
+        // Snapshot Button
+        const snapGrp = new THREE.Group(); snapGrp.position.set(3.15, -2.88, 1.0); monolithGroup.add(snapGrp);
+        const snapPlunger = new THREE.Group(); snapGrp.add(snapPlunger);
+        const snapCapGeo = new THREE.CylinderGeometry(0.29, 0.31, 0.18, 24); snapCapGeo.rotateX(Math.PI / 2);
+        const snapCap = new THREE.Mesh(snapCapGeo, ivoryMat);
+        snapCap.position.z = 0.09; snapCap.userData = { ctrl: 'snap' }; snapPlunger.add(snapCap); pickMeshes.push(snapCap);
+        const snapRing = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.21, 24), agniMat);
+        snapRing.position.z = 0.185; snapRing.userData = { ctrl: 'snap' }; snapPlunger.add(snapRing); pickMeshes.push(snapRing);
 
-    const bezel = new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(8.26, 4.18, 0.18), { depth: 0.04, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 3 }), masiMat);
-    bezel.position.set(0, 1.08, 0.975); monolithGroup.add(bezel);
+        scene.add(monolithGroup);
 
-    const disp = new THREE.Mesh(new THREE.PlaneGeometry(7.72, 3.86), new THREE.MeshBasicMaterial({ map: scrTex }));
-    disp.position.set(0, 1.08, 1.033); monolithGroup.add(disp);
-
-    const dotGeo = new THREE.CylinderGeometry(0.052, 0.052, 0.05, 12).rotateX(Math.PI / 2);
-    const grille = new THREE.InstancedMesh(dotGeo, matteMasiMat, 23 * 11);
-    const dummy = new THREE.Object3D();
-    let idx = 0;
-    for (let r = 0; r < 11; r++) {
-      for (let c = 0; c < 23; c++) {
-        dummy.position.set(-3.96 + c * 0.205, -1.30 - r * 0.195, 0.992);
-        dummy.updateMatrix(); grille.setMatrixAt(idx++, dummy.matrix);
-      }
-    }
-    grille.instanceMatrix.needsUpdate = true; monolithGroup.add(grille);
-
-    const dialGrp = new THREE.Group(); dialGrp.position.set(3.15, -1.55, 1.0); monolithGroup.add(dialGrp);
-    const dialRotor = new THREE.Group(); dialGrp.add(dialRotor);
-    const dialCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.54, 0.56, 0.36, 36).rotateX(Math.PI / 2), assayMat);
-    dialCyl.position.z = 0.18; dialCyl.userData = { ctrl: 'dial' }; dialRotor.add(dialCyl); pickMeshes.push(dialCyl);
-    const dialInd = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.22, 0.02), agniMat);
-    dialInd.position.set(0, 0.28, 0.37); dialRotor.add(dialInd);
-
-    const togGrp = new THREE.Group(); togGrp.position.set(1.62, -2.18, 1.0); monolithGroup.add(togGrp);
-    const togSlot = new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(0.24, 1.44, 0.12), { depth: 0.04, bevelEnabled: false }), matteMasiMat);
-    togSlot.position.z = -0.01; togSlot.userData = { ctrl: 'toggle' }; togGrp.add(togSlot); pickMeshes.push(togSlot);
-    const togPivot = new THREE.Group(); togPivot.position.set(0, 0.46, 0.04); togGrp.add(togPivot);
-    const togLever = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.075, 0.42, 16).rotateX(Math.PI / 2), assayMat);
-    togLever.position.z = 0.19; togLever.userData = { ctrl: 'toggle' }; togPivot.add(togLever); pickMeshes.push(togLever);
-
-    const snapGrp = new THREE.Group(); snapGrp.position.set(3.15, -2.88, 1.0); monolithGroup.add(snapGrp);
-    const snapPlunger = new THREE.Group(); snapGrp.add(snapPlunger);
-    const snapCap = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.31, 0.18, 24).rotateX(Math.PI / 2), ivoryMat);
-    snapCap.position.z = 0.09; snapCap.userData = { ctrl: 'snap' }; snapPlunger.add(snapCap); pickMeshes.push(snapCap);
-    const snapRing = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.21, 24), agniMat);
-    snapRing.position.z = 0.183; snapRing.userData = { ctrl: 'snap' }; snapPlunger.add(snapRing); pickMeshes.push(snapRing);
-
-    scene.add(monolithGroup);
-
-    // =========================================================================
-    // 2. PEBBLE (Matching Alabaster Screenless Wearable Disc)
-    // =========================================================================
-    const pebbleGroup = new THREE.Group();
-    const pebDisc = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 0.72, 64), ivoryMat);
-    pebDisc.rotation.x = Math.PI / 2; pebDisc.castShadow = true; pebbleGroup.add(pebDisc);
-    const pebRim = new THREE.Mesh(new THREE.TorusGeometry(2.28, 0.09, 16, 64), assayMat);
-    pebRim.position.z = 0.32; pebbleGroup.add(pebRim);
-    const pebBindu = new THREE.Mesh(new THREE.CircleGeometry(0.26, 24), agniMat);
-    pebBindu.position.z = 0.37; pebbleGroup.add(pebBindu);
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2;
-      const hole = new THREE.Mesh(new THREE.CircleGeometry(0.14, 16), rudraMat);
-      hole.position.set(Math.cos(a) * 1.15, Math.sin(a) * 1.15, 0.37);
-      pebbleGroup.add(hole);
-    }
-    const pebBack = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.75, 0.14, 48), rudraMat);
-    pebBack.rotation.x = Math.PI / 2; pebBack.position.z = -0.4; pebbleGroup.add(pebBack);
-    pebbleGroup.visible = false;
-    scene.add(pebbleGroup);
-
-    // =========================================================================
-    // 3. CLOCK (Matching Home Anchor Wall Clock with Peripheral RAG Ring)
-    // =========================================================================
-    const clockGroup = new THREE.Group();
-    const clkBody = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 3.6, 0.9, 64), ivoryMat);
-    clkBody.rotation.x = Math.PI / 2; clkBody.castShadow = true; clockGroup.add(clkBody);
-    const clkRing = new THREE.Mesh(new THREE.TorusGeometry(3.25, 0.08, 16, 64), assayMat);
-    clkRing.position.z = 0.46; clockGroup.add(clkRing);
-    for (let i = 0; i < 12; i++) {
-      const a = (i / 12) * Math.PI * 2;
-      const tick = new THREE.Mesh(new THREE.BoxGeometry(0.08, i % 3 === 0 ? 0.36 : 0.18, 0.04), matteMasiMat);
-      tick.position.set(Math.sin(a) * 2.75, Math.cos(a) * 2.75, 0.47);
-      tick.rotation.z = -a;
-      clockGroup.add(tick);
-    }
-    const hourHand = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.55, 0.06), matteMasiMat);
-    hourHand.position.set(-0.45, 0.55, 0.52); hourHand.rotation.z = 0.65; clockGroup.add(hourHand);
-    const minHand = new THREE.Mesh(new THREE.BoxGeometry(0.09, 2.35, 0.06), matteMasiMat);
-    minHand.position.set(0.65, 0.75, 0.56); minHand.rotation.z = -0.7; clockGroup.add(minHand);
-    const clkBindu = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.1, 24).rotateX(Math.PI / 2), agniMat);
-    clkBindu.position.z = 0.58; clockGroup.add(clkBindu);
-    clockGroup.visible = false;
-    scene.add(clockGroup);
-
-    // =========================================================================
-    // 4. SU-SHVAAS (Portable High-Output Air Purifier in Matching Finish) (C2)
-    // =========================================================================
-    const sushvaasGroup = new THREE.Group();
-    const purBase = new THREE.Mesh(new THREE.CylinderGeometry(2.15, 2.25, 5.2, 64), ivoryMat);
-    purBase.castShadow = true; sushvaasGroup.add(purBase);
-    const intakeDot = new THREE.CylinderGeometry(0.06, 0.06, 0.08, 10);
-    const intakeMesh = new THREE.InstancedMesh(intakeDot, matteMasiMat, 24 * 8);
-    let pIdx = 0;
-    for (let row = 0; row < 8; row++) {
-      for (let col = 0; col < 24; col++) {
-        const a = (col / 24) * Math.PI * 2;
-        const r = 2.21;
-        dummy.position.set(Math.cos(a) * r, -1.9 + row * 0.28, Math.sin(a) * r);
-        dummy.rotation.set(0, -a, Math.PI / 2);
-        dummy.updateMatrix();
-        intakeMesh.setMatrixAt(pIdx++, dummy.matrix);
-      }
-    }
-    intakeMesh.instanceMatrix.needsUpdate = true;
-    sushvaasGroup.add(intakeMesh);
-    const purTop = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 2.15, 0.4, 64), parchmentMat);
-    purTop.position.y = 2.75; sushvaasGroup.add(purTop);
-    const purOut = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.45, 0.1, 48), matteMasiMat);
-    purOut.position.y = 2.93; sushvaasGroup.add(purOut);
-    const purHalo = new THREE.Mesh(new THREE.TorusGeometry(1.62, 0.06, 16, 64), agniMat);
-    purHalo.rotation.x = Math.PI / 2; purHalo.position.y = 2.96; sushvaasGroup.add(purHalo);
-    const handle = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.08, 12, 48, Math.PI), rudraMat);
-    handle.position.y = 2.6; sushvaasGroup.add(handle);
-    sushvaasGroup.visible = false;
-    scene.add(sushvaasGroup);
-
-    const DEVICES = {
-      monolith: {
-        group: monolithGroup,
-        eyebrow: 'Pocket Audit Companion',
-        title: 'Shvaas Monolith',
-        desc: 'Built for flights, hotel rooms, offices, and civic audits—featuring a machined rotary dial, recessed mode toggle, and one-tap Snapshot trigger with 16MB offline flash.',
-        specs: [
-          '<strong>Sensors:</strong> SEN55 + SCD40 True NDIR CO₂ + BME688 e-Nose + BMP390 Barometer.',
-          '<strong>Finish:</strong> Warm Parchment Ivory matte shell with dotted-matrix intake grille.',
-          '<strong>Interaction:</strong> Click the 3D dial, toggle, or Snapshot button directly.'
-        ],
-        showMonoControls: true
-      },
-      pebble: {
-        group: pebbleGroup,
-        eyebrow: 'Screenless Wearable • 1 Disc, 3 Mounts',
-        title: 'Shvaas Pebble',
-        desc: 'For walks, runs, malls, and daily errands where carrying a screen is impractical. Clips effortlessly to a collar, belt, or woven pendant cord.',
-        specs: [
-          '<strong>Sensors:</strong> Fanless MEMS PM2.5 (BMV080) + BME688 gas e-nose + Temp/RH.',
-          '<strong>Alerts:</strong> Subtle haptic tap & central Agni Bindu LED; zero audio chatter.',
-          '<strong>Sync:</strong> Seamless BLE handoff to your unified Breath Ledger.'
-        ],
-        showMonoControls: false
-      },
-      clock: {
-        group: clockGroup,
-        eyebrow: 'Home Anchor • 24/7 Always-On',
-        title: 'Shvaas Clock',
-        desc: 'A calm alabaster wall clock that continuously measures your home air while you travel—keeping Home vs. Away exposure ledgers cleanly separated.',
-        specs: [
-          '<strong>Design:</strong> Minimalist face with Assay Gold peripheral ring & Agni Bindu center.',
-          '<strong>Connectivity:</strong> USB-C continuous power, Wi-Fi + Matter hub for Su-Shvaas.',
-          '<strong>Role:</strong> Maintains your 24/7 home baseline without screen clutter.'
-        ],
-        showMonoControls: false
-      },
-      sushvaas: {
-        group: sushvaasGroup,
-        eyebrow: 'Remedial Action • Linked to Shvaas Meter',
-        title: 'Su-Shvaas Portable Purifier',
-        desc: 'High-output portable HEPA + activated carbon purifier in matching alabaster finish. Pairs directly with your Shvaas meter to scrub hotel rooms or bedrooms automatically.',
-        specs: [
-          '<strong>Auto-Remediation:</strong> Activates quietly when Monolith or Clock detects PM2.5 > 15 or elevated VOCs.',
-          '<strong>Design:</strong> 360° dotted-matrix intake, silent brushless outflow, and Rudraksha carry loop.',
-          '<strong>Closed Loop:</strong> Verifies room air is clean before your Companion begins breathwork.'
-        ],
-        showMonoControls: false
-      }
-    };
-
-    let activeDeviceKey = 'monolith';
-    const devControlsEl = document.getElementById('dev-controls');
-
-    function switchDevice(key) {
-      activeDeviceKey = key;
-      Object.entries(DEVICES).forEach(([k, d]) => { d.group.visible = (k === key); });
-      const info = DEVICES[key];
-      document.getElementById('dev-eyebrow').textContent = info.eyebrow;
-      document.getElementById('dev-title').textContent = info.title;
-      document.getElementById('dev-desc').textContent = info.desc;
-      document.getElementById('dev-specs').innerHTML = info.specs.map(s => `<li>${s}</li>`).join('');
-      devControlsEl.style.display = info.showMonoControls ? 'flex' : 'none';
-
-      document.querySelectorAll('.studio-tab').forEach(btn => {
-        const isAct = btn.dataset.device === key;
-        btn.classList.toggle('active', isAct);
-        btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
-      });
-    }
-
-    document.querySelectorAll('.studio-tab').forEach(btn => {
-      btn.addEventListener('click', () => switchDevice(btn.dataset.device));
-    });
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('studio-toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
-    }
-
-    function setMonoMode(m) {
-      monoState.mode = m;
-      monoState.dialTgt = -m * (Math.PI * 0.5);
-      monoState.toggleTgt = m === 1 ? 0 : m === 2 ? -1 : 1;
-      document.querySelectorAll('[data-mono-mode]').forEach(b => b.classList.toggle('active', Number(b.dataset.monoMode) === m));
-    }
-
-    function triggerSnap() {
-      monoState.snapCount += 1;
-      monoState.snapUntil = performance.now() + 2400;
-      monoState.snapAnim = 1.0;
-      showToast(`Audit #${monoState.snapCount} stamped to flash`);
-    }
-
-    document.querySelectorAll('[data-mono-mode]').forEach(btn => {
-      btn.addEventListener('click', () => setMonoMode(Number(btn.dataset.monoMode)));
-    });
-    document.getElementById('btn-mono-snap').addEventListener('click', triggerSnap);
-
-    const raycaster = new THREE.Raycaster();
-    const ptr = new THREE.Vector2();
-    let downPt = { x: 0, y: 0 };
-    renderer.domElement.addEventListener('pointerdown', (e) => { downPt = { x: e.clientX, y: e.clientY }; });
-    renderer.domElement.addEventListener('pointerup', (e) => {
-      if (activeDeviceKey !== 'monolith') return;
-      if (Math.hypot(e.clientX - downPt.x, e.clientY - downPt.y) > 6) return;
-      const r = renderer.domElement.getBoundingClientRect();
-      ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
-      ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
-      raycaster.setFromCamera(ptr, camera);
-      const hits = raycaster.intersectObjects(pickMeshes, false);
-      if (hits.length > 0) {
-        const c = hits[0].object.userData.ctrl;
-        if (c === 'dial') setMonoMode((monoState.mode + 1) % 4);
-        else if (c === 'toggle') setMonoMode(monoState.toggleTgt === 1 ? 1 : monoState.toggleTgt === 0 ? 2 : 0);
-        else if (c === 'snap') triggerSnap();
-      }
-    });
-
-    window.addEventListener('resize', () => {
-      if (!vp.clientWidth || !vp.clientHeight) return;
-      camera.aspect = vp.clientWidth / vp.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(vp.clientWidth, vp.clientHeight);
-    });
-
-    const threeClock = new THREE.Clock();
-    function animate() {
-      requestAnimationFrame(animate);
-      const dt = Math.min(threeClock.getDelta(), 0.05);
-      const el = threeClock.getElapsedTime();
-
-      if (activeDeviceKey === 'monolith') {
-        monoState.dialCur += (monoState.dialTgt - monoState.dialCur) * Math.min(1, dt * 10);
-        dialRotor.rotation.z = monoState.dialCur;
-        monoState.toggleCur += (monoState.toggleTgt - monoState.toggleCur) * Math.min(1, dt * 11);
-        togPivot.position.y = monoState.toggleCur * 0.46;
-        if (monoState.snapAnim > 0.001) {
-          monoState.snapAnim = Math.max(0, monoState.snapAnim - dt * 4.5);
-          snapPlunger.position.z = -Math.sin(monoState.snapAnim * Math.PI) * 0.11;
-        } else {
-          snapPlunger.position.z = 0;
+        // -------------------------------------------------------------------
+        // 2. PEBBLE (Matching Alabaster Screenless Wearable Disc)
+        // -------------------------------------------------------------------
+        const pebbleGroup = new THREE.Group();
+        const pebDiscGeo = new THREE.CylinderGeometry(2.4, 2.4, 0.72, 64); pebDiscGeo.rotateX(Math.PI / 2);
+        const pebDisc = new THREE.Mesh(pebDiscGeo, ivoryMat);
+        pebDisc.castShadow = true; pebbleGroup.add(pebDisc);
+        const pebRim = new THREE.Mesh(new THREE.TorusGeometry(2.38, 0.08, 16, 64), assayMat);
+        pebRim.position.z = 0.32; pebbleGroup.add(pebRim);
+        const pebBindu = new THREE.Mesh(new THREE.CircleGeometry(0.28, 24), agniMat);
+        pebBindu.position.z = 0.37; pebbleGroup.add(pebBindu);
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2;
+          const hole = new THREE.Mesh(new THREE.CircleGeometry(0.15, 16), rudraMat);
+          hole.position.set(Math.cos(a) * 1.25, Math.sin(a) * 1.25, 0.37);
+          pebbleGroup.add(hole);
         }
-        drawMonoScreen(el);
-      } else if (activeDeviceKey === 'pebble') {
-        pebbleGroup.rotation.y = Math.sin(el * 0.6) * 0.35;
-      } else if (activeDeviceKey === 'clock') {
-        clockGroup.rotation.y = Math.sin(el * 0.4) * 0.2;
-      } else if (activeDeviceKey === 'sushvaas') {
-        sushvaasGroup.rotation.y += dt * 0.35;
+        const pebBackGeo = new THREE.CylinderGeometry(1.8, 1.8, 0.16, 48); pebBackGeo.rotateX(Math.PI / 2);
+        const pebBack = new THREE.Mesh(pebBackGeo, rudraMat);
+        pebBack.position.z = -0.4; pebbleGroup.add(pebBack);
+        pebbleGroup.visible = false;
+        scene.add(pebbleGroup);
+
+        // -------------------------------------------------------------------
+        // 3. CLOCK (Matching Home Anchor Wall Clock with Peripheral RAG Ring)
+        // -------------------------------------------------------------------
+        const clockGroup = new THREE.Group();
+        const clkGeo = new THREE.CylinderGeometry(3.6, 3.6, 0.9, 64); clkGeo.rotateX(Math.PI / 2);
+        const clkBody = new THREE.Mesh(clkGeo, ivoryMat);
+        clkBody.castShadow = true; clockGroup.add(clkBody);
+        const clkRing = new THREE.Mesh(new THREE.TorusGeometry(3.25, 0.08, 16, 64), assayMat);
+        clkRing.position.z = 0.46; clockGroup.add(clkRing);
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2;
+          const tick = new THREE.Mesh(new THREE.BoxGeometry(0.08, i % 3 === 0 ? 0.36 : 0.18, 0.04), matteMasiMat);
+          tick.position.set(Math.sin(a) * 2.75, Math.cos(a) * 2.75, 0.47);
+          tick.rotation.z = -a;
+          clockGroup.add(tick);
+        }
+        const hourHand = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.55, 0.06), matteMasiMat);
+        hourHand.position.set(-0.45, 0.55, 0.52); hourHand.rotation.z = 0.65; clockGroup.add(hourHand);
+        const minHand = new THREE.Mesh(new THREE.BoxGeometry(0.09, 2.35, 0.06), matteMasiMat);
+        minHand.position.set(0.65, 0.75, 0.56); minHand.rotation.z = -0.7; clockGroup.add(minHand);
+        const clkPinGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.1, 24); clkPinGeo.rotateX(Math.PI / 2);
+        const clkBindu = new THREE.Mesh(clkPinGeo, agniMat);
+        clkBindu.position.z = 0.58; clockGroup.add(clkBindu);
+        clockGroup.visible = false;
+        scene.add(clockGroup);
+
+        // -------------------------------------------------------------------
+        // 4. SU-SHVAAS (Portable High-Output Air Purifier in Matching Finish)
+        // -------------------------------------------------------------------
+        const sushvaasGroup = new THREE.Group();
+        const purBase = new THREE.Mesh(new THREE.CylinderGeometry(2.15, 2.25, 5.2, 64), ivoryMat);
+        purBase.castShadow = true; sushvaasGroup.add(purBase);
+        const intakeDot = new THREE.CylinderGeometry(0.06, 0.06, 0.08, 10);
+        const intakeMesh = new THREE.InstancedMesh(intakeDot, matteMasiMat, 24 * 8);
+        let pIdx = 0;
+        for (let row = 0; row < 8; row++) {
+          for (let col = 0; col < 24; col++) {
+            const a = (col / 24) * Math.PI * 2;
+            const r = 2.21;
+            dummy.position.set(Math.cos(a) * r, -1.9 + row * 0.28, Math.sin(a) * r);
+            dummy.rotation.set(0, -a, Math.PI / 2);
+            dummy.updateMatrix();
+            intakeMesh.setMatrixAt(pIdx++, dummy.matrix);
+          }
+        }
+        intakeMesh.instanceMatrix.needsUpdate = true;
+        sushvaasGroup.add(intakeMesh);
+        const purTop = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 2.15, 0.4, 64), parchmentMat);
+        purTop.position.y = 2.75; sushvaasGroup.add(purTop);
+        const purOut = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.45, 0.1, 48), matteMasiMat);
+        purOut.position.y = 2.93; sushvaasGroup.add(purOut);
+        const purHalo = new THREE.Mesh(new THREE.TorusGeometry(1.62, 0.06, 16, 64), agniMat);
+        purHalo.rotation.x = Math.PI / 2; purHalo.position.y = 2.96; sushvaasGroup.add(purHalo);
+        const handle = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.08, 12, 48, Math.PI), rudraMat);
+        handle.position.y = 2.6; sushvaasGroup.add(handle);
+        sushvaasGroup.visible = false;
+        scene.add(sushvaasGroup);
+
+        // UI Switching & Interactions
+        const DEV_META = {
+          monolith: {
+            group: monolithGroup,
+            title: 'Shvaas Monolith',
+            desc: 'Pocket audit companion for flights, hotel rooms, and civic sweeps—with tactile rotary dial, mode toggle, and 16MB offline flash.',
+            pills: [
+              '<strong>Sensors:</strong> SEN55 + SCD40 CO₂ + BME688 + BMP390',
+              '<strong>Controls:</strong> Rotary Dial + Toggle + Snapshot',
+              '<strong>Finish:</strong> Warm Parchment Ivory + Dotted Grille'
+            ],
+            showBar: true
+          },
+          pebble: {
+            group: pebbleGroup,
+            title: 'Shvaas Pebble',
+            desc: 'Screenless wearable disc with 3 swappable mounts (collar magnet, belt clip, woven pendant) for walks, runs, and commutes.',
+            pills: [
+              '<strong>Sensors:</strong> Fanless MEMS PM2.5 + BME688 Gas',
+              '<strong>Alerts:</strong> Haptic Tap + Central Agni Bindu LED',
+              '<strong>Sync:</strong> Automatic BLE Handoff to Breath Ledger'
+            ],
+            showBar: false
+          },
+          clock: {
+            group: clockGroup,
+            title: 'Shvaas Clock',
+            desc: 'Minimalist home anchor wall clock with peripheral Assay Gold ring—logging your 24/7 home baseline while you travel.',
+            pills: [
+              '<strong>Power:</strong> USB-C Always-On + Wi-Fi / Matter Hub',
+              '<strong>Role:</strong> Separates Home vs. Away Exposure',
+              '<strong>Link:</strong> Triggers Su-Shvaas Automatically'
+            ],
+            showBar: false
+          },
+          sushvaas: {
+            group: sushvaasGroup,
+            title: 'Su-Shvaas Portable Purifier',
+            desc: 'Portable high-output HEPA + activated carbon air purifier linked directly to your Shvaas meter for automatic remedial scrubbing.',
+            pills: [
+              '<strong>Remedial Loop:</strong> Auto-activates when PM2.5 &gt; 15',
+              '<strong>Intake:</strong> 360° Dotted-Matrix + Silent Outflow',
+              '<strong>Portability:</strong> Rudraksha Carry Loop for Travel'
+            ],
+            showBar: false
+          }
+        };
+
+        function switchDevice(key) {
+          d3State.device = key;
+          Object.keys(DEV_META).forEach(function (k) {
+            DEV_META[k].group.visible = (k === key);
+          });
+          const m = DEV_META[key];
+          document.getElementById('cap-title').textContent = m.title;
+          document.getElementById('cap-desc').textContent = m.desc;
+          document.getElementById('cap-pills').innerHTML = m.pills.map(function (p) {
+            return '<span class="spec-pill">' + p + '</span>';
+          }).join('');
+          document.getElementById('mono-toolbar').style.display = m.showBar ? 'flex' : 'none';
+
+          document.querySelectorAll('.studio-tab').forEach(function (b) {
+            const act = b.dataset.device === key;
+            b.classList.toggle('active', act);
+            b.setAttribute('aria-selected', act ? 'true' : 'false');
+          });
+          document.querySelectorAll('.ff-card').forEach(function (c) {
+            c.classList.toggle('active', c.dataset.cardDevice === key);
+          });
+        }
+
+        document.querySelectorAll('.studio-tab').forEach(function (b) {
+          b.addEventListener('click', function () { switchDevice(b.dataset.device); });
+        });
+        document.querySelectorAll('.ff-card').forEach(function (c) {
+          c.addEventListener('click', function () {
+            switchDevice(c.dataset.cardDevice);
+            document.getElementById('hardware-3d').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+
+        let toastTimer = null;
+        function toast(msg) {
+          const el = document.getElementById('studio-toast');
+          document.getElementById('studio-toast-text').textContent = msg;
+          el.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2000);
+        }
+
+        function setMode(m) {
+          d3State.mode = m;
+          d3State.dialTgt = -m * (Math.PI * 0.5);
+          d3State.toggleTgt = m === 1 ? 0 : m === 2 ? -1 : 1;
+          document.querySelectorAll('.mode-btn').forEach(function (btn) {
+            btn.classList.toggle('active', Number(btn.dataset.mode) === m);
+          });
+        }
+
+        function triggerSnap() {
+          d3State.snapCount += 1;
+          d3State.snapUntil = performance.now() + 2500;
+          d3State.snapAnim = 1.0;
+          toast('Audit #' + d3State.snapCount + ' stamped to flash');
+        }
+
+        document.querySelectorAll('.mode-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () { setMode(Number(btn.dataset.mode)); });
+        });
+        document.querySelectorAll('.cam-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const p = CAM_PRESETS[btn.dataset.cam];
+            if (!p) return;
+            d3State.camPos.copy(p.pos);
+            d3State.camLook.copy(p.look);
+            d3State.camLerp = true;
+            document.querySelectorAll('.cam-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          });
+        });
+        document.getElementById('btn-3d-snapshot').addEventListener('click', triggerSnap);
+        document.getElementById('btn-3d-allergy').addEventListener('click', function (e) {
+          d3State.allergyLed = !d3State.allergyLed;
+          e.currentTarget.classList.toggle('active', d3State.allergyLed);
+          toast(d3State.allergyLed ? 'Allergy LED Active' : 'Allergy LED Off');
+        });
+
+        // Raycasting on Monolith Controls
+        const raycaster = new THREE.Raycaster();
+        const ptr = new THREE.Vector2();
+        let downPt = { x: 0, y: 0 };
+        renderer.domElement.addEventListener('pointerdown', function (e) { downPt = { x: e.clientX, y: e.clientY }; });
+        renderer.domElement.addEventListener('pointerup', function (e) {
+          if (d3State.device !== 'monolith') return;
+          if (Math.hypot(e.clientX - downPt.x, e.clientY - downPt.y) > 6) return;
+          const r = renderer.domElement.getBoundingClientRect();
+          ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+          ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+          raycaster.setFromCamera(ptr, camera);
+          const hits = raycaster.intersectObjects(pickMeshes, false);
+          if (hits.length > 0) {
+            const c = hits[0].object.userData.ctrl;
+            if (c === 'dial') setMode((d3State.mode + 1) % 4);
+            else if (c === 'toggle') setMode(d3State.toggleTgt === 1 ? 1 : d3State.toggleTgt === 0 ? 2 : 0);
+            else if (c === 'snap') triggerSnap();
+          }
+        });
+
+        window.addEventListener('resize', function () {
+          if (!vp.clientWidth || !vp.clientHeight) return;
+          camera.aspect = vp.clientWidth / vp.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(vp.clientWidth, vp.clientHeight);
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const dt = Math.min(clock.getDelta(), 0.05);
+          const el = clock.getElapsedTime();
+
+          if (d3State.device === 'monolith') {
+            d3State.dialCur += (d3State.dialTgt - d3State.dialCur) * Math.min(1, dt * 10);
+            dialRotor.rotation.z = d3State.dialCur;
+            d3State.toggleCur += (d3State.toggleTgt - d3State.toggleCur) * Math.min(1, dt * 11);
+            togPivot.position.y = d3State.toggleCur * 0.46;
+            togPivot.rotation.x = -d3State.toggleCur * 0.28;
+            if (d3State.snapAnim > 0.001) {
+              d3State.snapAnim = Math.max(0, d3State.snapAnim - dt * 4.5);
+              snapPlunger.position.z = -Math.sin(d3State.snapAnim * Math.PI) * 0.11;
+            } else {
+              snapPlunger.position.z = 0;
+            }
+            ledMat.emissiveIntensity = (d3State.allergyLed || d3State.mode === 2 || d3State.mode === 3)
+              ? 1.4 + Math.sin(el * 6) * 0.7 : 0;
+            drawScreen(el);
+          } else if (d3State.device === 'pebble') {
+            pebbleGroup.rotation.y = Math.sin(el * 0.6) * 0.35;
+          } else if (d3State.device === 'clock') {
+            clockGroup.rotation.y = Math.sin(el * 0.4) * 0.2;
+          } else if (d3State.device === 'sushvaas') {
+            sushvaasGroup.rotation.y += dt * 0.35;
+          }
+
+          if (d3State.camLerp) {
+            camera.position.lerp(d3State.camPos, Math.min(1, dt * 5.5));
+            controls.target.lerp(d3State.camLook, Math.min(1, dt * 5.5));
+            if (camera.position.distanceTo(d3State.camPos) < 0.04) d3State.camLerp = false;
+          }
+
+          controls.update();
+          renderer.render(scene, camera);
+        }
+        drawScreen(0);
+        animate();
+      } else if (vp) {
+        vp.innerHTML = '<div style="display:flex;height:100%;align-items:center;justify-content:center;color:#5C3D2E;font-size:0.9rem;padding:2rem;text-align:center;">3D Studio requires an internet connection to load Three.js CDN.</div>';
       }
 
-      controls.update();
-      renderer.render(scene, camera);
-    }
-    drawMonoScreen(0);
-    animate();
+      // ---------------------------------------------------------------------
+      // B. NON-TTS MULTI-LANGUAGE COACH PLACEHOLDER (C3)
+      // ---------------------------------------------------------------------
+      const COACH_PROMPTS = {
+        en: {
+          scenario: 'Post-Commute Reset • Room Air Verified Safe',
+          credit: '+1.5 Ledger Credit',
+          quote: '“Your Monolith logged elevated street dust on the ride back, and Su-Shvaas has now cleared your room. Drop your shoulders, sip warm water, and take six slow Bhramari exhales.”',
+          steps: ['1. Su-Shvaas: Room Cleared', '2. Warm Sip / Saline Rinse', '3. 4s Inhale • 6s Hum Exhale']
+        },
+        hi: {
+          scenario: 'यात्रा के बाद विश्राम • कमरे की हवा सुरक्षित',
+          credit: '+1.5 लेजर क्रेडिट',
+          quote: '“बाहर की धूल के बाद सु-श्वास ने आपके कमरे की हवा साफ़ कर दी है। कंधे ढीले छोड़ें, गुनगुना पानी पिएँ और छह शांत भ्रामरी प्राणायाम करें।”',
+          steps: ['1. सु-श्वास: हवा स्वच्छ', '2. गुनगुना जल', '3. 4 सेकंड श्वास • 6 सेकंड गुंजन']
+        },
+        hinglish: {
+          scenario: 'Post-Commute Reset • Room Air Safe Hai',
+          credit: '+1.5 Ledger Credit',
+          quote: '“Aaj traffic mein dust thoda high tha, par Su-Shvaas ne room air clear kar diya hai. Shoulders relax karo, thoda warm water piyo, aur 6 slow Bhramari breaths lo.”',
+          steps: ['1. Su-Shvaas: Room Clear', '2. Warm Water / Tulsi Sip', '3. 4s Inhale • 6s Slow Exhale']
+        },
+        mr: {
+          scenario: 'प्रवासानंतर विश्रांती • खोलीतील हवा स्वच्छ',
+          credit: '+1.5 लेजर क्रेडिट',
+          quote: '“बाहेरच्या धुळीनंतर सु-श्वासने खोलीतील हवा स्वच्छ केली आहे. खांदे सैल सोडा, कोमट पाणी प्या आणि सहा संथ भ्रामरी श्वास घ्या.”',
+          steps: ['1. सु-श्वास: हवा शुद्ध', '2. कोमट पाणी', '3. संथ श्वासोच्छ्वास']
+        }
+      };
 
-    // =========================================================================
-    // C3: NON-TTS MULTI-LANGUAGE COACH PLACEHOLDER
-    // =========================================================================
-    const COACH_PROMPTS = {
-      en: {
-        scenario: 'Post-Commute Reset • Room Air Verified Safe',
-        credit: '+1.5 Ledger Credit',
-        quote: '“Your Monolith logged elevated street dust on the ride back, and Su-Shvaas has now cleared your room. Drop your shoulders, sip warm water, and take six slow Bhramari exhales.”',
-        steps: ['1. Su-Shvaas: Room Cleared', '2. Warm Sip / Saline Rinse', '3. 4s Inhale • 6s Hum Exhale']
-      },
-      hi: {
-        scenario: 'यात्रा के बाद विश्राम • कमरे की हवा सुरक्षित',
-        credit: '+1.5 लेजर क्रेडिट',
-        quote: '“बाहर की धूल के बाद सु-श्वास ने आपके कमरे की हवा साफ़ कर दी है। कंधे ढीले छोड़ें, गुनगुना पानी पिएँ और छह शांत भ्रामरी प्राणायाम करें।”',
-        steps: ['1. सु-श्वास: हवा स्वच्छ', '2. गुनगुना जल', '3. 4 सेकंड श्वास • 6 सेकंड गुंजन']
-      },
-      hinglish: {
-        scenario: 'Post-Commute Reset • Room Air Safe Hai',
-        credit: '+1.5 Ledger Credit',
-        quote: '“Aaj traffic mein dust thoda high tha, par Su-Shvaas ne room air clear kar diya hai. Shoulders relax karo, thoda warm water piyo, aur 6 slow Bhramari breaths lo.”',
-        steps: ['1. Su-Shvaas: Room Clear', '2. Warm Water / Tulsi Sip', '3. 4s Inhale • 6s Slow Exhale']
-      },
-      mr: {
-        scenario: 'प्रवासानंतर विश्रांती • खोलीतील हवा स्वच्छ',
-        credit: '+1.5 लेजर क्रेडिट',
-        quote: '“बाहेरच्या धुळीनंतर सु-श्वासने खोलीतील हवा स्वच्छ केली आहे. खांदे सैल सोडा, कोमट पाणी प्या आणि सहा संथ भ्रामरी श्वास घ्या.”',
-        steps: ['1. सु-श्वास: हवा शुद्ध', '2. कोमट पाणी', '3. संथ श्वासोच्छ्वास']
-      }
-    };
-
-    document.querySelectorAll('.lang-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        const d = COACH_PROMPTS[tab.dataset.lang];
-        document.getElementById('coach-scenario').textContent = d.scenario;
-        document.getElementById('coach-credit').textContent = d.credit;
-        document.getElementById('coach-quote').textContent = d.quote;
-        document.getElementById('coach-steps').innerHTML = d.steps.map(s => `<span class="coach-pill">${s}</span>`).join('');
-        document.querySelectorAll('.lang-tab').forEach(t => t.classList.toggle('active', t === tab));
+      document.querySelectorAll('.lang-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const d = COACH_PROMPTS[tab.dataset.lang];
+          document.getElementById('coach-scenario').textContent = d.scenario;
+          document.getElementById('coach-credit').textContent = d.credit;
+          document.getElementById('coach-quote').textContent = d.quote;
+          document.getElementById('coach-steps').innerHTML = d.steps.map(function (s) {
+            return '<span class="coach-pill">' + s + '</span>';
+          }).join('');
+          document.querySelectorAll('.lang-tab').forEach(function (t) { t.classList.toggle('active', t === tab); });
+        });
       });
-    });
 
-    // =========================================================================
-    // C4: INTERACTIVE BREATH LEDGER + SU-SHVAAS AUTO-REMEDIATION
-    // =========================================================================
-    const slPm = document.getElementById('sl-pm');
-    const slGas = document.getElementById('sl-gas');
-    const slCred = document.getElementById('sl-cred');
-    const chkSu = document.getElementById('chk-sushvaas');
+      // ---------------------------------------------------------------------
+      // C. CUSTOM SLIDERS + RICH BREATH LEDGER & SU-SHVAAS AUTO-REMEDIATION (C4)
+      // ---------------------------------------------------------------------
+      const slPm = document.getElementById('sl-pm');
+      const slGas = document.getElementById('sl-gas');
+      const slCred = document.getElementById('sl-cred');
+      const chkSu = document.getElementById('chk-sushvaas');
 
-    function updateLedger() {
-      const pm = Number(slPm.value);
-      const gas = Number(slGas.value);
-      const cred = Number(slCred.value);
-      const suActive = chkSu.checked;
-
-      document.getElementById('lbl-pm').textContent = `${pm} µg/m³`;
-      document.getElementById('lbl-gas').textContent = gas < 35 ? `Low (${gas})` : gas < 70 ? `Moderate (${gas})` : `High (${gas})`;
-      document.getElementById('lbl-cred').textContent = `+${cred}% Buffer`;
-
-      const suFactor = suActive ? 0.38 : 1.0;
-      const effPm = Math.max(5, Math.round(pm * suFactor * (1 - (cred / 100) * 0.25)));
-      const debitScore = (effPm * 0.55) + (gas * (suActive ? 0.18 : 0.35));
-      const reserve = Math.max(18, Math.min(98, Math.round(100 - debitScore + (cred * 0.45))));
-
-      document.getElementById('met-eff-pm').textContent = effPm;
-      document.getElementById('met-reserve').textContent = `${reserve}%`;
-
-      const stateEl = document.getElementById('met-state');
-      const barFill = document.getElementById('met-bar-fill');
-      barFill.style.width = `${reserve}%`;
-
-      if (reserve >= 75) {
-        stateEl.textContent = 'Balanced';
-        barFill.style.backgroundColor = '#D49B35';
-      } else if (reserve >= 50) {
-        stateEl.textContent = 'Strained';
-        barFill.style.backgroundColor = '#5C3D2E';
-      } else {
-        stateEl.textContent = 'In Debit';
-        barFill.style.backgroundColor = '#D8522B';
+      function paintSlider(el, color) {
+        const min = Number(el.min), max = Number(el.max), val = Number(el.value);
+        const pct = ((val - min) / (max - min)) * 100;
+        el.style.background = 'linear-gradient(to right, ' + color + ' 0%, ' + color + ' ' + pct + '%, #F3EFE6 ' + pct + '%, #F3EFE6 100%)';
       }
 
-      document.getElementById('met-bar-label').textContent = suActive
-        ? 'Su-Shvaas auto-remediation actively offsetting indoor exposure'
-        : 'Su-Shvaas paused — relying solely on ambient room air';
-    }
+      function updateLedger() {
+        const pm = Number(slPm.value);
+        const gas = Number(slGas.value);
+        const cred = Number(slCred.value);
+        const suActive = chkSu.checked;
 
-    [slPm, slGas, slCred, chkSu].forEach(el => el.addEventListener('input', updateLedger));
-    updateLedger();
+        paintSlider(slPm, '#1C1E21');
+        paintSlider(slGas, '#D8522B');
+        paintSlider(slCred, '#D49B35');
+
+        document.getElementById('lbl-pm').textContent = pm + ' µg/m³';
+        document.getElementById('lbl-gas').textContent = gas < 35 ? 'Low (' + gas + ')' : gas < 70 ? 'Moderate (' + gas + ')' : 'High (' + gas + ')';
+        document.getElementById('lbl-cred').textContent = '+' + cred + '% Buffer';
+
+        const suFactor = suActive ? 0.38 : 1.0;
+        const creditFactor = 1 - (cred / 100) * 0.38;
+        const effPm = Math.max(5, Math.round(pm * suFactor * creditFactor));
+
+        const pace = (1.0 + Math.max(0, effPm - 5) * 0.0038 + (gas / 100) * (suActive ? 0.04 : 0.08)).toFixed(2);
+        const cityYearsLost = Math.max(0.2, (85 - 5) * 0.098);
+        const personalYearsLost = Math.max(0.1, (effPm - 5) * 0.098 + (gas / 100) * 0.45);
+        const protectedYrs = Math.max(0.1, cityYearsLost - personalYearsLost).toFixed(1);
+        const cigs = Math.max(0.1, (effPm / 22) * (1 - (cred / 100) * 0.25)).toFixed(1);
+
+        const debitScore = (effPm * 0.55) + (gas * (suActive ? 0.16 : 0.34));
+        const reserve = Math.max(18, Math.min(98, Math.round(100 - debitScore + (cred * 0.45))));
+
+        document.getElementById('out-pace').textContent = pace + '×';
+        document.getElementById('out-aqli').textContent = '+' + protectedYrs + ' yrs';
+        document.getElementById('out-cigs').textContent = cigs + ' / day';
+        document.getElementById('met-reserve').textContent = reserve + '%';
+        document.getElementById('met-eff-note').innerHTML = 'Net Effective Personal PM₂.₅: <strong>' + effPm + ' µg/m³</strong> (after ' + (suActive ? 'Su-Shvaas &amp; ' : '') + 'restoration credits).';
+
+        const barFill = document.getElementById('met-bar-fill');
+        barFill.style.width = reserve + '%';
+        barFill.style.backgroundColor = reserve >= 75 ? '#D49B35' : reserve >= 50 ? '#5C3D2E' : '#D8522B';
+
+        document.getElementById('met-bar-label').textContent = suActive
+          ? 'Su-Shvaas auto-remediation actively offsetting indoor exposure'
+          : 'Su-Shvaas paused — relying solely on ambient room air';
+      }
+
+      [slPm, slGas, slCred, chkSu].forEach(function (el) { el.addEventListener('input', updateLedger); });
+      updateLedger();
+    })();
   </script>
 
 </body>
