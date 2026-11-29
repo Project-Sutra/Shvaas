@@ -1,0 +1,646 @@
+/* ==========================================================================
+   SHVAAS — A Sutra Labs Creation
+   Shared Stylesheet (Strict 6-Color Sutra Labs Canon)
+   ========================================================================== */
+
+:root {
+  /* Strict 6-Color Sutra Labs Palette */
+  --ivory: #FAF8F3;          /* Warm Parchment Ivory — Primary canvas */
+  --parchment: #F3EFE6;      /* Aged Parchment — Cards, plates, secondary surfaces */
+  --masi: #1C1E21;           /* Masi Charcoal — Primary ink, borders, S-thread */
+  --agni: #D8522B;           /* Agni Vermilion — Central Bindu, focal active states */
+  --assay: #D49B35;          /* Assay Gold — Warm accents, rules, reserve metrics */
+  --rudraksha: #5C3D2E;      /* Rudraksha Brown — Nine-dot foundation, earthy grounding */
+
+  /* Derived Ink & Border Opacities (Strictly from Masi & Rudraksha) */
+  --ink-muted: rgba(28, 30, 33, 0.72);
+  --ink-subtle: rgba(28, 30, 33, 0.52);
+  --rule-light: rgba(92, 61, 46, 0.16);
+  --rule-strong: rgba(92, 61, 46, 0.30);
+
+  /* Typography */
+  --font-serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout */
+  --max-w: 1120px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--masi);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Layout Utilities
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section {
+  padding: 4.5rem 0;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.section--parchment {
+  background-color: var(--parchment);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rudraksha);
+  margin-bottom: 0.75rem;
+  display: inline-block;
+}
+
+.eyebrow--agni {
+  color: var(--agni);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--masi);
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  margin-bottom: 0.5rem;
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  color: var(--ink-muted);
+  max-width: 68ch;
+  line-height: 1.7;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.gold-rule {
+  width: 56px;
+  height: 2px;
+  background-color: var(--assay);
+  margin: 1.5rem 0;
+  border: none;
+}
+
+/* ==========================================================================
+   Global Header & Navigation (A3, A5)
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(250, 248, 243, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 74px;
+  gap: 1.25rem;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.brand-logo-frame {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--masi);
+}
+
+.brand-sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rudraksha);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-link {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-sm);
+  transition: color 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: var(--masi);
+  background-color: var(--parchment);
+}
+
+.nav-link.active {
+  color: var(--agni);
+  background-color: var(--parchment);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--agni);
+}
+
+/* ==========================================================================
+   Page 1: Hero & Core Thesis (B1)
+   ========================================================================== */
+
+.hero {
+  padding: 5.5rem 0 4rem;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.hero-thesis {
+  font-family: var(--font-serif);
+  font-size: clamp(3.25rem, 7vw, 5.25rem);
+  font-weight: 500;
+  color: var(--masi);
+  line-height: 1.05;
+  margin-bottom: 1.25rem;
+}
+
+.hero-thesis .bindu-period {
+  color: var(--agni);
+}
+
+.hero-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  color: var(--rudraksha);
+  margin-bottom: 1.75rem;
+  max-width: 52ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.45rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn--primary {
+  background-color: var(--masi);
+  color: var(--ivory);
+}
+
+.btn--primary:hover {
+  background-color: var(--agni);
+}
+
+.btn--secondary {
+  background-color: var(--parchment);
+  color: var(--masi);
+  border-color: var(--rule-strong);
+}
+
+.btn--secondary:hover {
+  border-color: var(--masi);
+}
+
+/* ==========================================================================
+   Parable Plate & Story-to-Image Mapping (B2, B3)
+   ========================================================================== */
+
+.parable-plate {
+  background-color: var(--parchment);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin: 2rem 0 2.5rem;
+}
+
+.parable-plate-frame {
+  background-color: var(--ivory);
+  border: 1px solid var(--rule-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.parable-plate-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.parable-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  font-size: 0.82rem;
+  color: var(--rudraksha);
+}
+
+.parable-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.parable-prose p {
+  margin-bottom: 1.15rem;
+  color: var(--ink-muted);
+  font-size: 1.02rem;
+}
+
+.parable-prose p:first-of-type::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.2rem;
+  line-height: 0.85;
+  float: left;
+  padding-right: 0.55rem;
+  padding-top: 0.2rem;
+  color: var(--agni);
+}
+
+.parable-quote {
+  border-left: 3px solid var(--assay);
+  padding: 0.85rem 1.25rem;
+  margin: 1.5rem 0;
+  background-color: var(--parchment);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--masi);
+}
+
+.panel-map-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.panel-card {
+  background-color: var(--parchment);
+  border: 1px solid var(--rule-light);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+
+.panel-card--focal {
+  border-color: var(--assay);
+  background-color: var(--ivory);
+  box-shadow: 0 0 0 1px rgba(212, 155, 53, 0.2);
+}
+
+.panel-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.panel-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rudraksha);
+}
+
+.panel-card--focal .panel-tag {
+  color: var(--agni);
+}
+
+.faculty-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.faculty-list li {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  padding-left: 1rem;
+  position: relative;
+}
+
+.faculty-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--rudraksha);
+}
+
+.panel-card--focal .faculty-list li::before {
+  background-color: var(--agni);
+}
+
+.faculty-list strong {
+  color: var(--masi);
+}
+
+/* ==========================================================================
+   The Need & Fragmented Market Comparison (B4)
+   ========================================================================== */
+
+.need-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 2rem 0 2.75rem;
+}
+
+.pillar-card {
+  background-color: var(--ivory);
+  border: 1px solid var(--rule-light);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+
+.pillar-num {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--assay);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.pillar-card p {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  margin-top: 0.45rem;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--ivory);
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.comparison-table thead {
+  background-color: var(--parchment);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.comparison-table th {
+  padding: 1rem 1.15rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rudraksha);
+}
+
+.comparison-table td {
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid var(--rule-light);
+  color: var(--ink-muted);
+  vertical-align: top;
+}
+
+.comparison-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.comparison-table .row-shvaas {
+  background-color: rgba(212, 155, 53, 0.10);
+}
+
+.comparison-table .row-shvaas td {
+  color: var(--masi);
+  font-weight: 500;
+}
+
+.comparison-table .row-shvaas td:first-child {
+  color: var(--agni);
+  font-weight: 700;
+}
+
+.status-no {
+  color: var(--ink-subtle);
+}
+
+.status-partial {
+  color: var(--rudraksha);
+  font-weight: 500;
+}
+
+.status-yes {
+  color: var(--agni);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Global Footer — Sutra Labs Lineage (A4)
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--ivory);
+  padding: 3rem 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.sutra-lineage {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sutra-svg {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.footer-meta {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.footer-meta strong {
+  color: var(--masi);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--rudraksha);
+}
+
+.footer-links a:hover {
+  color: var(--agni);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Desktop, Foldable / Pixel Fold, Mobile) (A5)
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .parable-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .need-pillars {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.85rem 0;
+    gap: 0.75rem;
+  }
+
+  .site-nav {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+  }
+
+  .hero {
+    padding: 3.5rem 0 3rem;
+  }
+
+  .section {
+    padding: 3.25rem 0;
+  }
+
+  .parable-plate {
+    padding: 0.75rem;
+  }
+}
