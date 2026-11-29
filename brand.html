@@ -12,6 +12,418 @@
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- Self-Contained Page 3 Styles (Immune to CSS drift even if paired with older styles.css) -->
+  <style>
+    /* Fallback Sutra Labs Tokens */
+    :root {
+      --ivory: #FAF8F3;
+      --parchment: #F3EFE6;
+      --masi: #1C1E21;
+      --agni: #D8522B;
+      --assay: #D49B35;
+      --rudraksha: #5C3D2E;
+      --ink-muted: rgba(28, 30, 33, 0.72);
+      --ink-subtle: rgba(28, 30, 33, 0.52);
+      --rule-light: rgba(92, 61, 46, 0.16);
+      --rule-strong: rgba(92, 61, 46, 0.30);
+    }
+
+    /* Section 1: Visual 3-Step Parable-to-Logo Translation (D1) */
+    .p2l-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.25rem;
+    }
+
+    .p2l-card {
+      background-color: var(--ivory);
+      border: 1px solid var(--rule-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .p2l-card--focal {
+      border-color: var(--agni);
+      box-shadow: 0 6px 24px rgba(216, 82, 43, 0.08);
+    }
+
+    .p2l-visual {
+      height: 168px;
+      background-color: var(--parchment);
+      border-bottom: 1px solid var(--rule-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      position: relative;
+    }
+
+    .p2l-card--focal .p2l-visual {
+      background-color: var(--ivory);
+    }
+
+    .p2l-step-num {
+      position: absolute;
+      top: 0.85rem;
+      left: 1rem;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--rudraksha);
+    }
+
+    .p2l-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .p2l-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--agni);
+    }
+
+    .p2l-body h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .p2l-body p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .p2l-synthesis {
+      margin-top: 1.75rem;
+      padding: 1.35rem 1.6rem;
+      background-color: var(--ivory);
+      border: 1px solid var(--assay);
+      border-left: 4px solid var(--assay);
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .p2l-synthesis p {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1.22rem;
+      color: var(--masi);
+      max-width: 72ch;
+    }
+
+    /* Section 2: Master Lineage & Interim Emblem Plates (D2) */
+    .logo-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+      margin: 2.25rem 0 2.75rem;
+    }
+
+    .logo-plate {
+      background-color: var(--parchment);
+      border: 1px solid var(--rule-strong);
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .logo-plate--interim {
+      background-color: var(--ivory);
+      border-color: var(--assay);
+    }
+
+    .logo-plate-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .mark-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--ivory);
+      color: var(--rudraksha);
+    }
+
+    .mark-badge--interim {
+      border-color: var(--agni);
+      color: var(--agni);
+      background-color: rgba(216, 82, 43, 0.06);
+    }
+
+    .logo-stage {
+      height: 210px;
+      border-radius: 12px;
+      border: 1px solid var(--rule-light);
+      background-color: var(--ivory);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      overflow: hidden;
+    }
+
+    .logo-plate--interim .logo-stage {
+      background-color: var(--parchment);
+    }
+
+    .logo-stage svg {
+      width: 136px;
+      height: 136px;
+      flex-shrink: 0;
+    }
+
+    .logo-stage img {
+      width: 148px;
+      height: 148px;
+      max-width: 148px;
+      max-height: 148px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .logo-plate-copy h3 {
+      font-size: 1.55rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .logo-plate-copy p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .evolution-note {
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      background-color: var(--parchment);
+      border-left: 3px solid var(--agni);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.86rem;
+      color: var(--masi);
+    }
+
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .anatomy-card {
+      background-color: var(--parchment);
+      border: 1px solid var(--rule-light);
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem;
+    }
+
+    .anatomy-card h4 {
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .anatomy-card p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* Section 3: Product-to-Sutra Alignment (D3) */
+    .alignment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+      margin-top: 2rem;
+    }
+
+    .align-card {
+      background-color: var(--ivory);
+      border: 1px solid var(--rule-strong);
+      border-radius: 12px;
+      padding: 1.6rem;
+    }
+
+    .align-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .align-card p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Section 4: Bold, Unmistakable Click-to-Copy Swatches (D4) */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .swatch-card {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      background-color: var(--ivory);
+      border: 1px solid var(--rule-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      font-family: inherit;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .swatch-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--masi);
+      box-shadow: 0 8px 20px rgba(28, 30, 33, 0.08);
+    }
+
+    .swatch-chip {
+      height: 120px;
+      width: 100%;
+      border-bottom: 1px solid var(--rule-light);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .swatch-chip-hex {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      background-color: rgba(250, 248, 243, 0.92);
+      color: var(--masi);
+      border: 1px solid rgba(92, 61, 46, 0.18);
+    }
+
+    .swatch-copy-pill {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.24rem 0.6rem;
+      border-radius: 6px;
+      background-color: rgba(28, 30, 33, 0.86);
+      color: var(--ivory);
+    }
+
+    .swatch-body {
+      padding: 1.1rem 1.2rem;
+      background-color: var(--ivory);
+      flex: 1;
+    }
+
+    .swatch-name {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--masi);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .swatch-role {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Voice & Restraint Principles */
+    .restraint-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .restraint-box {
+      background-color: var(--ivory);
+      border: 1px solid var(--rule-strong);
+      border-radius: 14px;
+      padding: 1.75rem;
+    }
+
+    .restraint-box--never {
+      background-color: var(--parchment);
+      border-color: var(--agni);
+    }
+
+    .restraint-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .restraint-list li {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      padding-left: 1.15rem;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .restraint-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--assay);
+    }
+
+    .restraint-box--never .restraint-list li::before {
+      background-color: var(--agni);
+    }
+
+    .restraint-list strong {
+      color: var(--masi);
+    }
+
+    /* Responsive Breakpoints (Desktop, Pixel Fold, Mobile) */
+    @media (max-width: 960px) {
+      .p2l-grid,
+      .logo-gallery,
+      .anatomy-grid,
+      .alignment-grid,
+      .swatch-grid,
+      .restraint-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -22,7 +434,7 @@
     <div class="container header-inner">
       <a href="index.html" class="brand-lockup" aria-label="Shvaas Home">
         <span class="brand-logo-frame">
-          <img src="7726_2.png" alt="Shvaas Interim Emblem" class="brand-logo-img" />
+          <img src="7726_2.png" alt="Shvaas Interim Emblem" width="48" height="48" class="brand-logo-img" />
         </span>
         <span class="brand-wordmark">
           <span class="brand-name">Shvaas</span>
@@ -51,46 +463,95 @@
           Shvaas is life. Every curve, dot, and color in the Shvaas identity is inherited directly from the <em>Prashna Upanishad</em> and the Dhyān-rooted canon of Sutra Labs.
         </p>
         <p class="lead">
-          This manual documents how the story of <em>Prāṇa</em> translates into geometry, explains our interim emblem transparently, and locks the 6-color Sutra palette and restraint principles governing all Shvaas surfaces.
+          This manual traces how the parable of <em>Prāṇa</em> translates into visual geometry, documents our interim emblem with full transparency, and locks the 6-color Sutra palette and restraint principles governing all Shvaas surfaces.
         </p>
       </div>
     </section>
 
     <!-- =====================================================================
-         SECTION 1: PARABLE-TO-LOGO TRANSLATION (D1)
+         SECTION 1: VISUAL 3-STEP PARABLE-TO-LOGO TRANSLATION (D1)
          ===================================================================== -->
     <section id="parable-to-logo" class="section section--parchment">
       <div class="container">
-        <span class="eyebrow eyebrow--agni">D1 &bull; Symbolic Translation</span>
+        <span class="eyebrow eyebrow--agni">D1 &bull; Parable-to-Logo Translation</span>
         <h2>How the Prashna Upanishad Becomes the Shvaas Mark</h2>
         <p class="lead">
-          Nothing in the Shvaas emblem is decorative. Each visual element maps one-to-one to a specific symbol in the parable on Page 1.
+          Nothing in the Shvaas emblem is ornamental. Each geometric element maps directly to a core image from the Prashna Upanishad parable on Page 1.
         </p>
 
-        <div class="translation-grid">
-          <article class="trans-card trans-card--focal">
-            <span class="trans-arrow">Nābhi / Prāṇa &rarr; Central Agni Bindu</span>
-            <h3>The Quiet Sovereign</h3>
-            <p>
-              In the parable, <em>Prāṇa</em> sits at the <em>nābhi</em> (hub) of the chariot wheel—the still point that holds every spoke together. In the mark, this becomes the central <strong>Agni Vermilion Bindu</strong> (<code>#D8522B</code>): warm, vital, and unmistakable.
-            </p>
+        <div class="p2l-grid">
+          <!-- Step 1: Nabhi / Prana -> Central Agni Bindu -->
+          <article class="p2l-card p2l-card--focal">
+            <div class="p2l-visual">
+              <span class="p2l-step-num">01</span>
+              <svg width="112" height="112" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Central Agni Bindu at the chariot-wheel hub">
+                <circle cx="56" cy="56" r="44" stroke="#5C3D2E" stroke-width="1.4" stroke-dasharray="4 5" opacity="0.45"/>
+                <line x1="56" y1="12" x2="56" y2="100" stroke="#D49B35" stroke-width="1.2" opacity="0.65"/>
+                <line x1="12" y1="56" x2="100" y2="56" stroke="#D49B35" stroke-width="1.2" opacity="0.65"/>
+                <line x1="25" y1="25" x2="87" y2="87" stroke="#D49B35" stroke-width="1.2" opacity="0.5"/>
+                <line x1="87" y1="25" x2="25" y2="87" stroke="#D49B35" stroke-width="1.2" opacity="0.5"/>
+                <circle cx="56" cy="56" r="14" fill="#D8522B"/>
+              </svg>
+            </div>
+            <div class="p2l-body">
+              <span class="p2l-tag">Nābhi / Prāṇa &rarr; Central Bindu</span>
+              <h3>The Quiet Sovereign</h3>
+              <p>
+                In the parable, <em>Prāṇa</em> sits at the <em>nābhi</em> (hub) of the chariot wheel—the still point holding every spoke together. In the mark, this becomes the central <strong>Agni Vermilion Bindu</strong> (<code>#D8522B</code>): vital, centered, and unmistakable.
+              </p>
+            </div>
           </article>
 
-          <article class="trans-card">
-            <span class="trans-arrow">Faculties &amp; Ecosystem &rarr; Sutra 9-Dot Grid</span>
-            <h3>The Grounded Perimeter</h3>
-            <p>
-              <em>Vāk, Chakshu, Shrotra, Manas</em>—and in the product world, Pebble, Monolith, Clock, and Su-Shvaas—revolve around the center. They are anchored in <strong>Rudraksha Brown</strong> (<code>#5C3D2E</code>) dots, honoring Sutra Labs&rsquo; 3&times;3 foundation.
-            </p>
+          <!-- Step 2: Faculties & Ecosystem -> Sutra 9-Dot Grid -->
+          <article class="p2l-card">
+            <div class="p2l-visual">
+              <span class="p2l-step-num">02</span>
+              <svg width="112" height="112" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sutra 9-dot Rudraksha perimeter">
+                <circle cx="26" cy="26" r="6.5" fill="#5C3D2E"/>
+                <circle cx="56" cy="26" r="6.5" fill="#5C3D2E"/>
+                <circle cx="86" cy="26" r="6.5" fill="#5C3D2E"/>
+                <circle cx="26" cy="56" r="6.5" fill="#5C3D2E"/>
+                <circle cx="56" cy="56" r="7.5" fill="#D8522B" opacity="0.35"/>
+                <circle cx="86" cy="56" r="6.5" fill="#5C3D2E"/>
+                <circle cx="26" cy="86" r="6.5" fill="#5C3D2E"/>
+                <circle cx="56" cy="86" r="6.5" fill="#5C3D2E"/>
+                <circle cx="86" cy="86" r="6.5" fill="#5C3D2E"/>
+              </svg>
+            </div>
+            <div class="p2l-body">
+              <span class="p2l-tag">Faculties &rarr; Sutra 9-Dot Grid</span>
+              <h3>The Grounded Ecosystem</h3>
+              <p>
+                <em>Vāk, Chakshu, Shrotra, Manas</em>—and in hardware, Pebble, Monolith, Clock, and Su-Shvaas—revolve around the hub. They are anchored in <strong>Rudraksha Brown</strong> (<code>#5C3D2E</code>) dots, honoring Sutra Labs&rsquo; 3&times;3 foundation.
+              </p>
+            </div>
           </article>
 
-          <article class="trans-card">
-            <span class="trans-arrow">Rising Breath &rarr; Variable-Weight S-Thread</span>
-            <h3>The Ascending Prāṇa</h3>
-            <p>
-              When <em>Prāṇa</em> rises in the parable, every faculty lifts with it like bees following their queen. That living upward current is rendered as the <strong>Masi Charcoal S-Thread</strong> (<code>#1C1E21</code>)—a calligraphic breath rising cleanly from the central Bindu.
-            </p>
+          <!-- Step 3: Rising Breath -> Variable-Weight S-Thread -->
+          <article class="p2l-card">
+            <div class="p2l-visual">
+              <span class="p2l-step-num">03</span>
+              <svg width="112" height="112" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Rising Masi Charcoal breath S-thread">
+                <circle cx="56" cy="86" r="10" fill="#D8522B"/>
+                <path d="M56 76 C56 62, 68 58, 66 46 C64 34, 44 36, 46 22 C47 15, 53 11, 56 8" stroke="#1C1E21" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+                <path d="M56 76 C58 64, 62 56, 60 47 C58 38, 49 35, 50 24" stroke="#D49B35" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+              </svg>
+            </div>
+            <div class="p2l-body">
+              <span class="p2l-tag">Rising Breath &rarr; S-Thread</span>
+              <h3>Ascending Prāṇa</h3>
+              <p>
+                When <em>Prāṇa</em> rises in the parable, every faculty lifts with it like bees following their queen. That living upward current is rendered as the <strong>Masi Charcoal S-Thread</strong> (<code>#1C1E21</code>)—rising cleanly from the Bindu.
+              </p>
+            </div>
           </article>
+        </div>
+
+        <div class="p2l-synthesis">
+          <p>
+            <strong>The Complete Reading:</strong> Grounded Rudraksha faculties orbiting the Agni <em>nābhi</em>, united by the rising Masi breath—so the mark itself states <em>&ldquo;Shvaas is life.&rdquo;</em> without a single word.
+          </p>
+          <a href="index.html#parable" class="btn btn--secondary">&larr; Re-read the Parable</a>
         </div>
       </div>
     </section>
@@ -103,75 +564,74 @@
         <span class="eyebrow">D2 &bull; Sutra DNA &amp; Interim Transparency</span>
         <h2>Master Lineage &amp; Active Working Emblem</h2>
         <p class="lead">
-          Shvaas is a direct child of <strong>Sutra Labs</strong>. Below is the parent Sutra Labs Master Mark alongside the active interim Shvaas emblem, with full transparency on its target vector evolution.
+          Shvaas is a direct creation of <strong>Sutra Labs</strong>. Below is the locked parent Sutra Labs Master Mark side-by-side with our active interim Shvaas emblem, including full transparency on its target vector refinement.
         </p>
 
-        <div class="logo-compare-grid">
-          <!-- Sutra Labs Master Mark -->
+        <div class="logo-gallery">
+          <!-- Parent: Sutra Labs Master Mark -->
           <div class="logo-plate">
-            <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <span class="eyebrow" style="margin-bottom: 0;">Parent Lineage</span>
-                <span class="status-badge">Locked Master SVG</span>
-              </div>
-              <div class="logo-stage">
-                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sutra Labs Master Mark">
-                  <path d="M46 14 C30 14, 18 18, 18 26 C18 32, 32 32, 32 32 C32 32, 46 32, 46 38 C46 46, 34 50, 18 50" stroke="#1C1E21" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.88"/>
-                  <circle cx="14" cy="14" r="3.6" fill="#5C3D2E" />
-                  <circle cx="32" cy="14" r="3.6" fill="#5C3D2E" />
-                  <circle cx="50" cy="14" r="3.6" fill="#5C3D2E" />
-                  <circle cx="14" cy="32" r="3.6" fill="#5C3D2E" />
-                  <circle cx="32" cy="32" r="4.6" fill="#D8522B" />
-                  <circle cx="50" cy="32" r="3.6" fill="#5C3D2E" />
-                  <circle cx="14" cy="50" r="3.6" fill="#5C3D2E" />
-                  <circle cx="32" cy="50" r="3.6" fill="#5C3D2E" />
-                  <circle cx="50" cy="50" r="3.6" fill="#5C3D2E" />
-                </svg>
-              </div>
+            <div class="logo-plate-head">
+              <span class="eyebrow" style="margin-bottom: 0;">Parent Lineage</span>
+              <span class="mark-badge">Locked Master SVG</span>
             </div>
-            <div>
+            <div class="logo-stage">
+              <svg width="136" height="136" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sutra Labs Master Mark">
+                <path d="M46 14 C30 14, 18 18, 18 26 C18 32, 32 32, 32 32 C32 32, 46 32, 46 38 C46 46, 34 50, 18 50" stroke="#1C1E21" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.88"/>
+                <circle cx="14" cy="14" r="3.6" fill="#5C3D2E" />
+                <circle cx="32" cy="14" r="3.6" fill="#5C3D2E" />
+                <circle cx="50" cy="14" r="3.6" fill="#5C3D2E" />
+                <circle cx="14" cy="32" r="3.6" fill="#5C3D2E" />
+                <circle cx="32" cy="32" r="4.6" fill="#D8522B" />
+                <circle cx="50" cy="32" r="3.6" fill="#5C3D2E" />
+                <circle cx="14" cy="50" r="3.6" fill="#5C3D2E" />
+                <circle cx="32" cy="50" r="3.6" fill="#5C3D2E" />
+                <circle cx="50" cy="50" r="3.6" fill="#5C3D2E" />
+              </svg>
+            </div>
+            <div class="logo-plate-copy">
               <h3>Sutra Labs Master Mark</h3>
-              <p class="muted" style="font-size: 0.9rem;">
-                The 3&times;3 nine-dot Rudraksha grid, central Agni Bindu, and continuous Masi S-thread. Anchors the footer across all Sutra Labs creations.
+              <p>
+                The 3&times;3 nine-dot Rudraksha grid, central Agni Bindu, and continuous Masi S-thread. This parent mark anchors the footer across every Sutra Labs product and monograph.
               </p>
             </div>
           </div>
 
-          <!-- Interim Shvaas Emblem -->
+          <!-- Child: Interim Shvaas Emblem -->
           <div class="logo-plate logo-plate--interim">
-            <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <span class="eyebrow eyebrow--agni" style="margin-bottom: 0;">Product Emblem</span>
-                <span class="status-badge status-badge--interim">Interim Working Mark</span>
-              </div>
-              <div class="logo-stage">
-                <img src="7726_2.png" alt="Shvaas Interim Working Emblem" />
-              </div>
+            <div class="logo-plate-head">
+              <span class="eyebrow eyebrow--agni" style="margin-bottom: 0;">Product Emblem</span>
+              <span class="mark-badge mark-badge--interim">Interim Working Mark</span>
             </div>
-            <div>
+            <div class="logo-stage">
+              <img src="7726_2.png" alt="Shvaas Interim Working Emblem" width="148" height="148" />
+            </div>
+            <div class="logo-plate-copy">
               <h3>Shvaas Mark (Interim)</h3>
-              <p class="muted" style="font-size: 0.9rem;">
-                Retains the central Agni Bindu and Rudraksha perimeter while letting the breath-thread ascend freely upward. <strong>Target Evolution:</strong> Final vector refinement will simplify the multi-strand brushstroke into a single precision variable-weight SVG path that scales crisply down to 16px favicons and hardware laser-etching.
+              <p>
+                Inherits the central Agni Bindu and Rudraksha perimeter while letting the breath-thread ascend upward into open space—signaling vitality and upward flow.
               </p>
+              <div class="evolution-note">
+                <strong>Target Evolution:</strong> Final vector refinement will distill the multi-strand brushstroke into a single precision variable-weight SVG path that holds crisp legibility at 16px favicons and laser-etched hardware shells.
+              </div>
             </div>
           </div>
         </div>
 
         <h3 style="margin-bottom: 1rem;">Anatomy, Geometry &amp; Visual Hierarchy</h3>
         <div class="anatomy-grid">
-          <div class="anatomy-item">
+          <div class="anatomy-card">
             <h4>1. Central Bindu Dominance</h4>
             <p>The Agni Vermilion center is always the visual gravity well. No outer dot or stroke may compete with its warmth or circular completeness.</p>
           </div>
-          <div class="anatomy-item">
+          <div class="anatomy-card">
             <h4>2. Concentric &amp; Grid Geometry</h4>
-            <p>Outer Rudraksha dots maintain equal radial or orthogonal spacing, evoking both a chariot wheel (<em>nābhi</em>) and the Sutra 3&times;3 mandala.</p>
+            <p>Outer Rudraksha dots maintain equal radial or orthogonal spacing, evoking both the chariot wheel (<em>nābhi</em>) and the Sutra 3&times;3 mandala.</p>
           </div>
-          <div class="anatomy-item">
+          <div class="anatomy-card">
             <h4>3. Parchment Integration</h4>
-            <p>The emblem lives on Warm Parchment Ivory (<code>#FAF8F3</code>) or Aged Parchment (<code>#F3EFE6</code>) using multiply blending—never boxed inside harsh white rectangles.</p>
+            <p>The emblem lives on Warm Parchment Ivory (<code>#FAF8F3</code>) or Aged Parchment (<code>#F3EFE6</code>) using multiply blending—never boxed inside stark white rectangles.</p>
           </div>
-          <div class="anatomy-item">
+          <div class="anatomy-card">
             <h4>4. Wordmark Pairing</h4>
             <p>Always paired with <strong>Shvaas</strong> in EB Garamond (sentence case, never all-caps shouting) and the quiet subtitle <em>A Sutra Labs Creation</em>.</p>
           </div>
@@ -187,7 +647,7 @@
         <span class="eyebrow eyebrow--agni">D3 &bull; Dhyān Philosophy in Hardware &amp; Software</span>
         <h2>How the Product Ecosystem Reflects Sutra Labs</h2>
         <p class="lead">
-          Sutra Labs builds contemplative tools that protect human presence rather than hijacking attention. Every component of Shvaas obeys this lineage.
+          Sutra Labs builds contemplative instruments that protect human presence rather than hijacking attention. Every layer of Shvaas obeys this lineage and color canon.
         </p>
 
         <div class="alignment-grid">
@@ -223,85 +683,73 @@
         <span class="eyebrow">D4 &bull; Strict 6-Color Sutra Canon</span>
         <h2>Color Palette &amp; Restraint Principles</h2>
         <p class="lead">
-          Shvaas uses exclusively these six colors across web, app, and physical hardware finishes. Click any swatch below to copy its exact hex code.
+          Shvaas uses exclusively these six colors across web, app, and physical hardware finishes—zero off-brand colors. Click any swatch plate below to copy its exact hex code.
         </p>
 
         <div class="swatch-grid">
           <button class="swatch-card" data-hex="#FAF8F3" type="button">
             <div class="swatch-chip" style="background-color: #FAF8F3;">
-              <span class="swatch-copy-hint">Click to Copy</span>
+              <span class="swatch-chip-hex">#FAF8F3</span>
+              <span class="swatch-copy-pill">Copy</span>
             </div>
             <div class="swatch-body">
-              <div class="swatch-top">
-                <span class="swatch-name">Warm Parchment Ivory</span>
-                <span class="swatch-hex">#FAF8F3</span>
-              </div>
-              <p class="swatch-role">Primary canvas &amp; matte hardware shell.</p>
+              <span class="swatch-name">Warm Parchment Ivory</span>
+              <p class="swatch-role">Primary canvas &amp; matte alabaster hardware shell.</p>
             </div>
           </button>
 
           <button class="swatch-card" data-hex="#F3EFE6" type="button">
             <div class="swatch-chip" style="background-color: #F3EFE6;">
-              <span class="swatch-copy-hint">Click to Copy</span>
+              <span class="swatch-chip-hex">#F3EFE6</span>
+              <span class="swatch-copy-pill">Copy</span>
             </div>
             <div class="swatch-body">
-              <div class="swatch-top">
-                <span class="swatch-name">Aged Parchment</span>
-                <span class="swatch-hex">#F3EFE6</span>
-              </div>
-              <p class="swatch-role">Cards, plates, and secondary surfaces.</p>
+              <span class="swatch-name">Aged Parchment</span>
+              <p class="swatch-role">Cards, illustration plates, and secondary surfaces.</p>
             </div>
           </button>
 
           <button class="swatch-card" data-hex="#1C1E21" type="button">
             <div class="swatch-chip" style="background-color: #1C1E21;">
-              <span class="swatch-copy-hint">Click to Copy</span>
+              <span class="swatch-chip-hex">#1C1E21</span>
+              <span class="swatch-copy-pill">Copy</span>
             </div>
             <div class="swatch-body">
-              <div class="swatch-top">
-                <span class="swatch-name">Masi Charcoal</span>
-                <span class="swatch-hex">#1C1E21</span>
-              </div>
-              <p class="swatch-role">Primary ink, borders, and S-thread.</p>
+              <span class="swatch-name">Masi Charcoal</span>
+              <p class="swatch-role">Primary ink, borders, dotted grilles, and S-thread.</p>
             </div>
           </button>
 
           <button class="swatch-card" data-hex="#D8522B" type="button">
             <div class="swatch-chip" style="background-color: #D8522B;">
-              <span class="swatch-copy-hint">Click to Copy</span>
+              <span class="swatch-chip-hex">#D8522B</span>
+              <span class="swatch-copy-pill">Copy</span>
             </div>
             <div class="swatch-body">
-              <div class="swatch-top">
-                <span class="swatch-name">Agni Vermilion</span>
-                <span class="swatch-hex">#D8522B</span>
-              </div>
-              <p class="swatch-role">Central Bindu &amp; focal active states.</p>
+              <span class="swatch-name">Agni Vermilion</span>
+              <p class="swatch-role">Central Bindu, focal active states, and Snapshot ring.</p>
             </div>
           </button>
 
           <button class="swatch-card" data-hex="#D49B35" type="button">
             <div class="swatch-chip" style="background-color: #D49B35;">
-              <span class="swatch-copy-hint">Click to Copy</span>
+              <span class="swatch-chip-hex">#D49B35</span>
+              <span class="swatch-copy-pill">Copy</span>
             </div>
             <div class="swatch-body">
-              <div class="swatch-top">
-                <span class="swatch-name">Assay Gold</span>
-                <span class="swatch-hex">#D49B35</span>
-              </div>
-              <p class="swatch-role">Warm accents, rules, and reserve metrics.</p>
+              <span class="swatch-name">Assay Gold</span>
+              <p class="swatch-role">Warm accents, rules, rotary dial, and reserve metrics.</p>
             </div>
           </button>
 
           <button class="swatch-card" data-hex="#5C3D2E" type="button">
             <div class="swatch-chip" style="background-color: #5C3D2E;">
-              <span class="swatch-copy-hint">Click to Copy</span>
+              <span class="swatch-chip-hex">#5C3D2E</span>
+              <span class="swatch-copy-pill">Copy</span>
             </div>
             <div class="swatch-body">
-              <div class="swatch-top">
-                <span class="swatch-name">Rudraksha Brown</span>
-                <span class="swatch-hex">#5C3D2E</span>
-              </div>
-              <p class="swatch-role">Nine-dot foundation &amp; earthy grounding.</p>
+              <span class="swatch-name">Rudraksha Brown</span>
+              <p class="swatch-role">Nine-dot foundation, earthy grounding, and carry loop.</p>
             </div>
           </button>
         </div>
@@ -322,7 +770,7 @@
             <span class="eyebrow eyebrow--agni">Never Compromise</span>
             <ul class="restraint-list">
               <li><strong>Never</strong> write <em>&ldquo;Shvaas is the life.&rdquo;</em></li>
-              <li><strong>Never</strong> introduce off-brand neon greens, hospital blues, or pure stark <code>#FFFFFF</code> / <code>#000000</code> backgrounds.</li>
+              <li><strong>Never</strong> introduce off-brand neon greens, hospital blues, or pure stark <code>#FFFFFF</code> / <code>#000000</code> surfaces.</li>
               <li><strong>Never</strong> use alarmist siren copy, fear-mongering popups, or unsolicited voice interruptions from hardware.</li>
               <li><strong>Never</strong> ship robotic TTS voiceovers where warm, human-grounded coaching belongs.</li>
             </ul>
@@ -344,7 +792,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="sutra-lineage">
-        <svg class="sutra-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sutra Labs Master Mark">
+        <svg class="sutra-svg" width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sutra Labs Master Mark">
           <path d="M46 14 C30 14, 18 18, 18 26 C18 32, 32 32, 32 32 C32 32, 46 32, 46 38 C46 46, 34 50, 18 50" stroke="#1C1E21" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.85"/>
           <circle cx="14" cy="14" r="3.6" fill="#5C3D2E" />
           <circle cx="32" cy="14" r="3.6" fill="#5C3D2E" />
@@ -375,14 +823,14 @@
     document.querySelectorAll('.swatch-card').forEach(function (card) {
       card.addEventListener('click', function () {
         const hex = card.dataset.hex;
-        const hint = card.querySelector('.swatch-copy-hint');
+        const pill = card.querySelector('.swatch-copy-pill');
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(hex).catch(function () {});
         }
-        hint.textContent = 'Copied ' + hex;
+        pill.textContent = 'Copied!';
         setTimeout(function () {
-          hint.textContent = 'Click to Copy';
-        }, 1600);
+          pill.textContent = 'Copy';
+        }, 1500);
       });
     });
   </script>
